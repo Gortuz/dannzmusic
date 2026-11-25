@@ -1,0 +1,22 @@
+{
+  "general": {
+    "nombre": "DANNZ",
+    "subtitulo": "Music",
+    "descripcion": "Música en vivo para bodas y eventos en Ecuador: saxofón, violín, canto y piano.",
+    "ciudad": "",
+    "whatsapp": "",
+    "mensajeCotizar": "Hola DANNZ, quiero cotizar música para mi evento.",
+    "mensajeClases": "Hola DANNZ, quiero información sobre las clases de música.",
+    "redes": {
+      "instagram": "",
+      "tiktok": "",
+      "facebook": "",
+      "youtube": ""
+    },
+    "navegacion": [
+      { "texto": "Servicios", "href": "/#servicios" },
+      { "texto": "Paquetes", "href": "/#paquetes" },
+      { "texto": "Contacto", "href": "/#contacto" }
+    ]
+  }
+}

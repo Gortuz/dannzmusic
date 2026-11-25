@@ -1,0 +1,22 @@
+---
+// Logotipo en texto mientras rehacemos el logo con "LESSONS" corregido.
+// TODO: reemplazar por el SVG del logo (saxofón en línea dorada).
+interface Props {
+  nombre: string;
+  subtitulo: string;
+  tamano?: 'sm' | 'lg';
+}
+const { nombre, subtitulo, tamano = 'sm' } = Astro.props;
+---
+
+<span class="inline-flex flex-col items-center leading-none text-oro">
+  <span class:list={['titulo', tamano === 'lg' ? 'text-4xl' : 'text-xl']} style="letter-spacing: 0.3em; margin-right: -0.3em;">
+    {nombre}
+  </span>
+  <span
+    class:list={['mt-1 border-t border-oro/50 pt-1 font-sans uppercase', tamano === 'lg' ? 'text-xs' : 'text-[0.55rem]']}
+    style="letter-spacing: 0.45em; margin-right: -0.45em;"
+  >
+    {subtitulo}
+  </span>
+</span>

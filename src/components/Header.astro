@@ -1,0 +1,79 @@
+---
+import Logo from './Logo.astro';
+import { getSitio } from '../lib/sitio';
+
+const sitio = await getSitio();
+---
+
+<header class="fixed inset-x-0 top-0 z-50 border-b border-oro/15 bg-noche/85 backdrop-blur-md">
+  <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6" aria-label="Principal">
+    <a href="/" aria-label={`${sitio.nombre} ${sitio.subtitulo}, inicio`}>
+      <Logo nombre={sitio.nombre} subtitulo={sitio.subtitulo} />
+    </a>
+
+    <ul class="hidden items-center gap-8 md:flex">
+      {
+        sitio.navegacion.map((item) => (
+          <li>
+            <a href={item.href} class="text-xs uppercase tracking-[0.24em] text-marfil/80 transition-colors hover:text-oro">
+              {item.texto}
+            </a>
+          </li>
+        ))
+      }
+      <li><a href="/#contacto" class="btn btn-linea">Cotizar</a></li>
+    </ul>
+
+    <button
+      id="menu-boton"
+      type="button"
+      class="flex h-11 w-11 items-center justify-center text-oro md:hidden"
+      aria-controls="menu-movil"
+      aria-expanded="false"
+      aria-label="Abrir menú"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+        <path class="icono-abrir" d="M3 7h18M3 12h18M3 17h18" />
+        <path class="icono-cerrar hidden" d="M5 5l14 14M19 5L5 19" />
+      </svg>
+    </button>
+  </nav>
+
+  <div id="menu-movil" class="hidden border-t border-oro/15 bg-noche md:hidden">
+    <ul class="flex flex-col items-center gap-6 px-4 py-8">
+      {
+        sitio.navegacion.map((item) => (
+          <li>
+            <a href={item.href} class="text-sm uppercase tracking-[0.28em] text-marfil/90 hover:text-oro">
+              {item.texto}
+            </a>
+          </li>
+        ))
+      }
+      <li><a href="/#contacto" class="btn btn-oro">Cotizar</a></li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const boton = document.getElementById('menu-boton');
+  const menu = document.getElementById('menu-movil');
+
+  function alternar(abrir: boolean) {
+    if (!boton || !menu) return;
+    menu.classList.toggle('hidden', !abrir);
+    boton.setAttribute('aria-expanded', String(abrir));
+    boton.setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Abrir menú');
+    boton.querySelector('.icono-abrir')?.classList.toggle('hidden', abrir);
+    boton.querySelector('.icono-cerrar')?.classList.toggle('hidden', !abrir);
+  }
+
+  boton?.addEventListener('click', () => alternar(boton.getAttribute('aria-expanded') !== 'true'));
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => alternar(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && boton?.getAttribute('aria-expanded') === 'true') {
+      alternar(false);
+      boton.focus();
+    }
+  });
+</script>

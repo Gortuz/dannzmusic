@@ -1,0 +1,68 @@
+---
+import Logo from './Logo.astro';
+import { getSitio, enlaceWhatsApp } from '../lib/sitio';
+
+const sitio = await getSitio();
+const waClases = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeClases);
+// Mientras no exista /clases, el aviso abre WhatsApp. TODO: cambiar a "/clases" en la Fase 5.
+const enlaceClases = waClases ?? '/#contacto';
+
+const nombresRedes = { instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', youtube: 'YouTube' } as const;
+const redes = (Object.keys(nombresRedes) as (keyof typeof nombresRedes)[])
+  .filter((clave) => sitio.redes[clave])
+  .map((clave) => ({ nombre: nombresRedes[clave], url: sitio.redes[clave] }));
+const anio = new Date().getFullYear();
+---
+
+<footer class="border-t border-oro/15 bg-noche-2/60">
+  <!-- Aviso de clases: discreto, no compite con "Cotizar" -->
+  <div class="border-b border-oro/15">
+    <a
+      href={enlaceClases}
+      class="group mx-auto flex max-w-6xl flex-col items-center gap-2 px-4 py-6 text-center sm:flex-row sm:justify-center sm:gap-4 sm:px-6"
+      {...waClases ? { target: '_blank', rel: 'noopener' } : {}}
+    >
+      <span class="font-serif text-lg italic text-marfil/90">¿Quieres aprender?</span>
+      <span class="text-xs uppercase tracking-[0.24em] text-oro group-hover:text-oro-claro">
+        Conoce nuestras clases de música →
+      </span>
+    </a>
+  </div>
+
+  <div class="mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 py-12 text-center sm:px-6">
+    <Logo nombre={sitio.nombre} subtitulo={sitio.subtitulo} tamano="lg" />
+    <p class="max-w-sm text-sm text-gris">{sitio.descripcion}</p>
+
+    <nav aria-label="Pie de página">
+      <ul class="flex flex-wrap justify-center gap-x-8 gap-y-3">
+        {
+          sitio.navegacion.map((item) => (
+            <li>
+              <a href={item.href} class="text-xs uppercase tracking-[0.24em] text-marfil/70 hover:text-oro">
+                {item.texto}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    {
+      redes.length > 0 ? (
+        <ul class="flex flex-wrap justify-center gap-6">
+          {redes.map((red) => (
+            <li>
+              <a href={red.url} target="_blank" rel="noopener" class="text-xs uppercase tracking-[0.24em] text-oro hover:text-oro-claro">
+                {red.nombre}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="text-xs text-oro/70">TODO: agregar redes sociales en src/content/sitio.json</p>
+      )
+    }
+
+    <p class="text-xs tracking-wider text-gris/70">© {anio} {sitio.nombre} {sitio.subtitulo}</p>
+  </div>
+</footer>
