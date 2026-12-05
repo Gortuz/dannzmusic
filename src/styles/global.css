@@ -4,7 +4,8 @@
 
 /* Tokens de marca.
    Dorado: logo y lo llamativo (botón Cotizar, rombo del separador).
-   Plateado: acentos secundarios (antetítulos, botones de línea, títulos de tarjetas, enlaces). */
+   Plateado: acentos secundarios (antetítulos, botones de línea, títulos de tarjetas, enlaces).
+   Hover: siempre dorado. */
 @theme {
   --color-noche: #0b0b0b;
   --color-noche-2: #141312;
@@ -118,8 +119,8 @@
     border-color: var(--color-plata);
   }
   .btn-linea:hover {
-    background: var(--color-plata-claro);
-    border-color: var(--color-plata-claro);
+    background: var(--color-oro);
+    border-color: var(--color-oro);
     color: var(--color-noche);
   }
 

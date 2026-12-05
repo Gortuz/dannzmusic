@@ -14,9 +14,28 @@
       "youtube": ""
     },
     "navegacion": [
-      { "texto": "Servicios", "href": "/#servicios" },
-      { "texto": "Paquetes", "href": "/#paquetes" },
-      { "texto": "Contacto", "href": "/#contacto" }
-    ]
+      {
+        "texto": "Servicios",
+        "href": "/#servicios"
+      },
+      {
+        "texto": "Paquetes",
+        "href": "/#paquetes"
+      },
+      {
+        "texto": "Contacto",
+        "href": "/#contacto"
+      }
+    ],
+    "tiposEvento": [
+      "Boda",
+      "Pedida de mano",
+      "Aniversario",
+      "Cumpleaños",
+      "Evento corporativo",
+      "Otro"
+    ],
+    "notaPrecios": "Precios referenciales. Pueden variar según transporte, amplificación, horas adicionales e impuestos.",
+    "brochure": ""
   }
 }

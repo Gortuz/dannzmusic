@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import { getSitio } from '../lib/sitio';
+
+const sitio = await getSitio();
+const paquetes = (await getCollection('paquetes')).sort((a, b) => a.data.orden - b.data.orden);
+---
+
+<section id="paquetes" class="border-t border-plata/10 px-6 py-24 sm:py-32" aria-labelledby="paquetes-titulo">
+  <div class="mx-auto max-w-6xl">
+    <header class="flex flex-col items-center gap-5 text-center" data-aparecer>
+      <p class="antetitulo">Paquetes</p>
+      <h2 id="paquetes-titulo" class="titulo text-3xl sm:text-4xl">Elijan su formato</h2>
+      <div class="separador" aria-hidden="true">◆</div>
+    </header>
+
+    <ul class="mt-16 grid gap-6 lg:grid-cols-3">
+      {
+        paquetes.map(({ data: p }) => (
+          <li class="paquete group flex flex-col border border-plata/25 p-8 transition-colors duration-300 hover:border-oro sm:p-10" data-aparecer>
+            <h3 class="titulo text-xl text-plata-claro transition-colors group-hover:text-oro">{p.nombre}</h3>
+            <p class="mt-6 flex items-baseline gap-2">
+              <span class="text-xs uppercase tracking-[0.24em] text-plata">Desde</span>
+              <span class="font-serif text-5xl text-marfil">${p.precioDesde}</span>
+            </p>
+            <p class="mt-1 text-sm text-plata">{p.duracion}</p>
+            <p class="mt-6 leading-relaxed text-marfil/80">{p.descripcion}</p>
+            <ul class="mt-6 flex flex-col gap-3 border-t border-plata/15 pt-6">
+              {p.incluye.map((item) => (
+                <li class="flex gap-3 text-sm text-marfil/90">
+                  <span class="mt-[0.35rem] text-[0.5rem] text-oro" aria-hidden="true">◆</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div class="mt-auto pt-10">
+              <a href="#contacto" class="btn btn-linea w-full" data-paquete={p.nombre}>
+                Cotizar {p.nombre.toLowerCase()}
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mx-auto mt-10 max-w-xl text-center text-sm leading-relaxed text-gris" data-aparecer>{sitio.notaPrecios}</p>
+
+    {
+      sitio.brochure && (
+        <p class="mt-6 text-center" data-aparecer>
+          <a href={sitio.brochure} download class="text-xs uppercase tracking-[0.24em] text-plata underline decoration-plata/40 underline-offset-4 hover:text-oro">
+            Descargar brochure (PDF)
+          </a>
+        </p>
+      )
+    }
+  </div>
+</section>

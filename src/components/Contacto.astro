@@ -1,0 +1,152 @@
+---
+import { getCollection } from 'astro:content';
+import { getSitio, enlaceWhatsApp } from '../lib/sitio';
+
+const sitio = await getSitio();
+const paquetes = (await getCollection('paquetes')).sort((a, b) => a.data.orden - b.data.orden);
+const waDirecto = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeCotizar);
+
+const nombresRedes = { instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', youtube: 'YouTube' } as const;
+const redes = (Object.keys(nombresRedes) as (keyof typeof nombresRedes)[])
+  .filter((clave) => sitio.redes[clave])
+  .map((clave) => ({ nombre: nombresRedes[clave], url: sitio.redes[clave] }));
+
+const campo = 'w-full border-0 border-b border-plata/30 bg-transparent px-0 py-3 text-marfil placeholder:text-gris/60 transition-colors focus:border-oro focus:outline-none focus:ring-0';
+const etiqueta = 'text-xs uppercase tracking-[0.2em] text-plata';
+---
+
+<section id="contacto" class="border-t border-plata/10 px-6 py-24 sm:py-32" aria-labelledby="contacto-titulo">
+  <div class="mx-auto grid max-w-6xl gap-16 lg:grid-cols-[1fr_1.3fr]">
+    <div class="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left" data-aparecer>
+      <p class="antetitulo">Contacto</p>
+      <h2 id="contacto-titulo" class="titulo text-3xl sm:text-4xl">Hablemos de su día</h2>
+      <div class="separador" aria-hidden="true">◆</div>
+      <p class="max-w-sm leading-relaxed text-marfil/80">
+        Cuéntennos la fecha y el lugar. Armamos el mensaje por ustedes y lo envían por WhatsApp.
+      </p>
+
+      {
+        waDirecto ? (
+          <a href={waDirecto} target="_blank" rel="noopener" class="btn btn-linea">
+            Escribir por WhatsApp
+          </a>
+        ) : (
+          <p class="text-sm text-oro">TODO: agregar el número de WhatsApp en src/content/sitio.json</p>
+        )
+      }
+
+      {
+        redes.length > 0 && (
+          <ul class="flex flex-wrap justify-center gap-6 lg:justify-start">
+            {redes.map((red) => (
+              <li>
+                <a href={red.url} target="_blank" rel="noopener" class="text-xs uppercase tracking-[0.24em] text-plata hover:text-oro">
+                  {red.nombre}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+
+    <form id="cotizar" class="grid gap-8 sm:grid-cols-2" data-whatsapp={sitio.whatsapp} data-saludo={sitio.mensajeCotizar} novalidate data-aparecer>
+      <label class="flex flex-col gap-1 sm:col-span-2">
+        <span class={etiqueta}>Nombre *</span>
+        <input name="nombre" type="text" autocomplete="name" required class={campo} />
+      </label>
+
+      <label class="flex flex-col gap-1">
+        <span class={etiqueta}>Tipo de evento *</span>
+        <select name="tipo" required class={`${campo} cursor-pointer`}>
+          <option value="" disabled selected>Elegir…</option>
+          {sitio.tiposEvento.map((t) => <option value={t}>{t}</option>)}
+        </select>
+      </label>
+
+      <label class="flex flex-col gap-1">
+        <span class={etiqueta}>Fecha</span>
+        <input name="fecha" type="date" class={campo} />
+      </label>
+
+      <label class="flex flex-col gap-1">
+        <span class={etiqueta}>Ciudad o lugar</span>
+        <input name="lugar" type="text" placeholder="Ej.: Quito, hacienda en Tumbaco" class={campo} />
+      </label>
+
+      <label class="flex flex-col gap-1">
+        <span class={etiqueta}>Paquete</span>
+        <select name="paquete" class={`${campo} cursor-pointer`}>
+          <option value="">Aún no lo sé</option>
+          {paquetes.map(({ data: p }) => <option value={p.nombre}>{p.nombre} (desde ${p.precioDesde})</option>)}
+        </select>
+      </label>
+
+      <label class="flex flex-col gap-1 sm:col-span-2">
+        <span class={etiqueta}>Mensaje</span>
+        <textarea name="mensaje" rows="3" placeholder="Canciones que les gustaría, horario, número de invitados…" class={`${campo} resize-y`}></textarea>
+      </label>
+
+      <div class="flex flex-col items-center gap-4 sm:col-span-2 sm:flex-row sm:justify-between">
+        <p class="text-xs text-gris">* Obligatorio</p>
+        <button type="submit" class="btn btn-oro w-full sm:w-auto">Enviar por WhatsApp</button>
+      </div>
+      <p id="cotizar-aviso" class="text-sm text-oro sm:col-span-2" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#cotizar');
+  const aviso = document.querySelector<HTMLElement>('#cotizar-aviso');
+
+  if (form && aviso) {
+    // No permitir fechas pasadas
+    const fecha = form.elements.namedItem('fecha') as HTMLInputElement;
+    fecha.min = new Date().toISOString().slice(0, 10);
+
+    // "Cotizar este paquete" deja el paquete elegido en el formulario
+    document.querySelectorAll<HTMLAnchorElement>('[data-paquete]').forEach((enlace) =>
+      enlace.addEventListener('click', () => {
+        (form.elements.namedItem('paquete') as HTMLSelectElement).value = enlace.dataset.paquete ?? '';
+      }),
+    );
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      aviso.textContent = '';
+      if (!form.checkValidity()) {
+        const invalido = form.querySelector<HTMLElement>(':invalid');
+        aviso.textContent = 'Completen su nombre y el tipo de evento.';
+        invalido?.focus();
+        return;
+      }
+
+      const datos = new FormData(form);
+      const valor = (k: string) => String(datos.get(k) ?? '').trim();
+      const fechaTexto = valor('fecha')
+        ? new Intl.DateTimeFormat('es-EC', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(valor('fecha')))
+        : '';
+
+      const lineas = [
+        form.dataset.saludo ?? '',
+        '',
+        `• Nombre: ${valor('nombre')}`,
+        `• Evento: ${valor('tipo')}`,
+        fechaTexto && `• Fecha: ${fechaTexto}`,
+        valor('lugar') && `• Lugar: ${valor('lugar')}`,
+        valor('paquete') && `• Paquete: ${valor('paquete')}`,
+        valor('mensaje') && `• Mensaje: ${valor('mensaje')}`,
+      ].filter((l) => l !== '' && l !== false) as string[];
+      const texto = [lineas[0], '', ...lineas.slice(1)].join('\n');
+
+      const numero = (form.dataset.whatsapp ?? '').replace(/\D/g, '');
+      if (!numero) {
+        aviso.textContent = 'TODO: falta el número de WhatsApp en src/content/sitio.json. Mensaje que se enviaría:\n\n' + texto;
+        aviso.style.whiteSpace = 'pre-line';
+        return;
+      }
+      window.open(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+    });
+  }
+</script>

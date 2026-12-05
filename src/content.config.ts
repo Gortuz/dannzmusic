@@ -27,6 +27,12 @@ const sitio = defineCollection({
       youtube: z.string().default(''),
     }),
     navegacion: z.array(z.object({ texto: z.string(), href: z.string() })),
+    // Opciones del formulario de cotización
+    tiposEvento: z.array(z.string()),
+    // Nota visible bajo los paquetes
+    notaPrecios: z.string(),
+    // Ruta del brochure en /public (p. ej. "/brochure-dannz.pdf"). Vacío = no se muestra.
+    brochure: z.string().default(''),
   }),
 });
 
@@ -74,4 +80,18 @@ const servicios = defineCollection({
     }),
 });
 
-export const collections = { sitio, portada, servicios };
+// Paquetes: un archivo .md por paquete en src/content/paquetes/
+const paquetes = defineCollection({
+  loader: glob({ pattern: '*.md', base: 'src/content/paquetes' }),
+  schema: z.object({
+    nombre: z.string(),
+    orden: z.number(),
+    // Se muestra como "desde $X"
+    precioDesde: z.number(),
+    duracion: z.string(),
+    descripcion: z.string(),
+    incluye: z.array(z.string()),
+  }),
+});
+
+export const collections = { sitio, portada, servicios, paquetes };
