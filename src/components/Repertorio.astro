@@ -1,0 +1,87 @@
+---
+// Repertorio por grupos. En escritorio se ven todos abiertos; en celular, plegados para no alargar la página.
+// Contenido en src/content/repertorio/
+import { getCollection } from 'astro:content';
+import { getSitio, enlaceWhatsApp } from '../lib/sitio';
+
+const grupos = (await getCollection('repertorio')).sort((a, b) => a.data.orden - b.data.orden);
+const total = grupos.reduce((n, g) => n + g.data.canciones.length, 0);
+const sitio = await getSitio();
+const waCancion = enlaceWhatsApp(sitio.whatsapp, 'Hola DANNZ, quiero saber si pueden tocar esta canción: ');
+---
+
+<section id="repertorio" class="border-t border-plata/10 px-6 py-24 sm:py-32" aria-labelledby="repertorio-titulo">
+  <div class="mx-auto max-w-6xl">
+    <header class="flex flex-col items-center gap-5 text-center" data-aparecer>
+      <p class="antetitulo">Repertorio</p>
+      <h2 id="repertorio-titulo" class="titulo text-3xl sm:text-4xl">La música de su día</h2>
+      <div class="separador" aria-hidden="true">◆</div>
+      <p class="max-w-md leading-relaxed text-marfil/80">
+        Más de {Math.floor(total / 10) * 10} canciones, de los boleros de siempre a los clásicos que llenan la pista.
+      </p>
+    </header>
+
+    <div class="mt-16 grid gap-x-10 border-t border-plata/15 lg:grid-cols-4 lg:border-t-0">
+      {
+        grupos.map(({ data: g }, i) => (
+          <details class="grupo group border-b border-plata/15 lg:border-b-0 lg:border-t lg:pt-8" data-aparecer>
+            <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-6 lg:cursor-default lg:py-0">
+              <span class="flex flex-col gap-2">
+                <span class="font-serif text-4xl font-light leading-none text-oro" aria-hidden="true">{['I', 'II', 'III', 'IV', 'V', 'VI'][i]}</span>
+                <span class="titulo mt-3 text-lg text-plata-claro">{g.titulo}</span>
+                <span class="text-sm text-gris">{g.descripcion}</span>
+              </span>
+              <span class="flecha text-plata transition-transform lg:hidden" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M6 9l6 6 6-6" /></svg>
+              </span>
+            </summary>
+            <ul class="flex flex-col gap-2.5 pb-8 lg:mt-6 lg:pb-0">
+              {g.canciones.map((c) => (
+                <li class="font-serif text-lg italic leading-snug text-marfil/85">{c}</li>
+              ))}
+            </ul>
+          </details>
+        ))
+      }
+    </div>
+
+    <p class="mt-14 text-center text-sm text-gris" data-aparecer>
+      ¿Su canción no está en la lista?
+      {
+        waCancion ? (
+          <a href={waCancion} target="_blank" rel="noopener" class="text-plata underline decoration-plata/40 underline-offset-4 hover:text-oro">
+            Pregúntennos por WhatsApp
+          </a>
+        ) : (
+          'Pregúntennos.'
+        )
+      }
+    </p>
+  </div>
+</section>
+
+<style>
+  .grupo summary::-webkit-details-marker {
+    display: none;
+  }
+  .grupo[open] .flecha {
+    transform: rotate(180deg);
+  }
+  .grupo summary:hover .titulo {
+    color: var(--color-oro);
+  }
+</style>
+
+<script>
+  // En escritorio todos los grupos quedan abiertos y no se pueden plegar.
+  const escritorio = matchMedia('(min-width: 1024px)');
+  const grupos = document.querySelectorAll<HTMLDetailsElement>('#repertorio details');
+  const ajustar = () => grupos.forEach((d) => (d.open = escritorio.matches));
+  ajustar();
+  escritorio.addEventListener('change', ajustar);
+  grupos.forEach((d) =>
+    d.querySelector('summary')?.addEventListener('click', (e) => {
+      if (escritorio.matches) e.preventDefault();
+    }),
+  );
+</script>

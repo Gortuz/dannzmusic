@@ -148,4 +148,15 @@ const testimonios = defineCollection({
     }),
 });
 
-export const collections = { sitio, portada, servicios, paquetes, galeria, videos, nosotros, testimonios };
+// Repertorio: un archivo .md por grupo en src/content/repertorio/
+const repertorio = defineCollection({
+  loader: glob({ pattern: '*.md', base: 'src/content/repertorio' }),
+  schema: z.object({
+    titulo: z.string(),
+    orden: z.number(),
+    descripcion: z.string(),
+    canciones: z.array(z.string()),
+  }),
+});
+
+export const collections = { sitio, portada, servicios, paquetes, galeria, videos, nosotros, testimonios, repertorio };
