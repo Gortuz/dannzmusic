@@ -40,6 +40,10 @@ const portada = defineCollection({
       titulo: z.string(),
       // Segundos entre diapositivas
       intervalo: z.number().default(7),
+      // "DANNZ" queda fijo mientras cambian las fotos.
+      // Altura de su centro, en % de la portada (escritorio / celular)
+      alturaLetras: z.number().default(36),
+      alturaLetrasMovil: z.number().default(30),
       diapositivas: z
         .array(
           z.object({
@@ -48,9 +52,6 @@ const portada = defineCollection({
             // Encuadre (CSS object-position), p. ej. "50% 30%"
             encuadre: z.string().default('center'),
             encuadreMovil: z.string().optional(),
-            // Altura del centro de "DANNZ", en % de la pantalla
-            alturaLetras: z.number().default(45),
-            alturaLetrasMovil: z.number().optional(),
             ...credito,
           }),
         )
