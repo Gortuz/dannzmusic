@@ -3,15 +3,18 @@
 @import "@fontsource-variable/jost";
 
 /* Tokens de marca.
-   Dorado: logo y lo llamativo (botón Cotizar, rombo del separador).
+   Dorado champán: logo y lo llamativo (botón Cotizar, rombo del separador).
+   Negro cálido y fotos B/N en tono cálido, para que dorado y fotos sean de la misma familia.
    Plateado: acentos secundarios (antetítulos, botones de línea, títulos de tarjetas, enlaces).
    Hover: siempre dorado. */
 @theme {
-  --color-noche: #0b0b0b;
-  --color-noche-2: #141312;
-  --color-oro: #d9b166;
-  --color-oro-claro: #ead09b;
-  --color-oro-oscuro: #a8853f;
+  --color-noche: #0d0b09;
+  --color-noche-2: #15120f;
+  --color-oro: #c9b27f;
+  --color-oro-claro: #ddd0ad;
+  --color-oro-oscuro: #9c8758;
+  /* Blanco del hero: marfil cálido, para que "DANNZ" se invierta en tonos cálidos */
+  --color-luz: #f6ecda;
   --color-plata: #c3c7cd;
   --color-plata-claro: #e6e8eb;
   --color-plata-oscuro: #8a8f96;
@@ -32,7 +35,7 @@
   body {
     background-color: var(--color-noche);
     /* Patrón sutil de rombos, como el de la tarjeta */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 1 31 16 16 31 1 16Z' fill='none' stroke='%23d9b166' stroke-opacity='.05' stroke-width='.75'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 1 31 16 16 31 1 16Z' fill='none' stroke='%23c9b27f' stroke-opacity='.05' stroke-width='.75'/%3E%3C/svg%3E");
     color: var(--color-marfil);
     font-family: var(--font-sans);
     font-weight: 300;

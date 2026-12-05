@@ -27,7 +27,7 @@ const posters = await Promise.all(videos.map(({ data }) => getImage({ src: data.
           {videos.map(({ data: v }, i) => (
             <li class="w-[70%] shrink-0 snap-center sm:w-auto" data-aparecer>
               <figure class="group">
-                <div class="relative aspect-[9/16] overflow-hidden border border-plata/20 bg-black transition-colors group-hover:border-oro">
+                <div class="relative aspect-[9/16] overflow-hidden border border-plata/20 bg-noche transition-colors group-hover:border-oro">
                   {v.youtube ? (
                     <iframe
                       src={`https://www.youtube-nocookie.com/embed/${v.youtube}`}
@@ -86,7 +86,7 @@ const posters = await Promise.all(videos.map(({ data }) => getImage({ src: data.
   </div>
 
   <!-- Visor de fotos -->
-  <dialog id="visor" class="visor m-auto max-h-none max-w-none bg-transparent p-0 text-marfil backdrop:bg-black/90" aria-label="Foto ampliada">
+  <dialog id="visor" class="visor m-auto max-h-none max-w-none bg-transparent p-0 text-marfil backdrop:bg-noche/95" aria-label="Foto ampliada">
     <div class="flex h-dvh w-screen items-center justify-center p-4 sm:p-12">
       <figure class="flex max-h-full flex-col items-center gap-3">
         <img id="visor-img" alt="" class="max-h-[80dvh] w-auto max-w-full object-contain" />

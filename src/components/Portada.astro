@@ -14,7 +14,7 @@ const varias = p.diapositivas.length > 1;
 ---
 
 <section
-  class="portada relative isolate min-h-[calc(100svh-4rem)] overflow-hidden bg-black"
+  class="portada relative isolate min-h-[calc(100svh-4rem)] overflow-hidden bg-noche"
   aria-labelledby="portada-titulo"
   aria-roledescription={varias ? 'carrusel' : undefined}
   data-carrusel={varias ? '' : undefined}
@@ -35,7 +35,7 @@ const varias = p.diapositivas.length > 1;
           alt={d.fotoAlt}
           widths={[480, 800, 1200, 1600, 2000]}
           sizes="100vw"
-          loading={i === 0 ? 'eager' : 'lazy'}
+          loading="eager"
           fetchpriority={i === 0 ? 'high' : 'low'}
           class="foto"
         />
@@ -47,7 +47,7 @@ const varias = p.diapositivas.length > 1;
   <!-- "DANNZ" fijo: invierte la foto que esté debajo, también durante el fundido -->
   <div class="gigante" aria-hidden="true">{sitio.nombre}</div>
 
-  <div class="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-5 bg-linear-to-b from-transparent via-black/80 to-black px-6 pb-14 pt-36 text-center sm:pb-20">
+  <div class="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-5 bg-linear-to-b from-transparent via-noche/80 to-noche px-6 pb-14 pt-36 text-center sm:pb-20">
     <div class="entrada flex flex-col items-center gap-5">
       <p class="antetitulo">{p.antetitulo}</p>
       <h1 id="portada-titulo" class="titulo text-2xl sm:text-3xl">{p.titulo}</h1>
@@ -106,7 +106,7 @@ const varias = p.diapositivas.length > 1;
     font-size: 25vw;
     line-height: 0.8;
     letter-spacing: -0.02em;
-    color: #fff;
+    color: var(--color-luz);
     mix-blend-mode: difference;
     pointer-events: none;
     user-select: none;
