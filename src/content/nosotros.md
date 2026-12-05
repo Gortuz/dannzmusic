@@ -10,4 +10,4 @@ instrumentos:
   - Piano
 ---
 
-Soy Danny, músico quiteño apasionado por la música y por dejar un recuerdo inolvidable en tus eventos.
+Soy Danny, músico quiteño. Toco para que tu evento sea inolvidable.
