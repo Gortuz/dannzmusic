@@ -1,0 +1,37 @@
+---
+// Aviso de clases: visible pero discreto, nunca compite con "Cotizar".
+import { getSitio, destinoClases } from '../lib/sitio';
+
+interface Props {
+  variante?: 'banda' | 'tarjeta';
+}
+const { variante = 'banda' } = Astro.props;
+const { href, externo } = destinoClases(await getSitio());
+const atributos = externo ? { target: '_blank', rel: 'noopener' } : {};
+---
+
+{
+  variante === 'tarjeta' ? (
+    <a
+      href={href}
+      {...atributos}
+      class="group mx-auto flex max-w-2xl flex-col items-center gap-2 border border-oro/40 px-6 py-8 text-center transition-colors hover:border-oro sm:flex-row sm:justify-between sm:gap-6 sm:px-10 sm:text-left"
+    >
+      <span class="font-serif text-2xl italic text-marfil">¿Quieres aprender?</span>
+      <span class="text-xs uppercase tracking-[0.24em] text-oro group-hover:text-oro-claro">
+        Conoce nuestras clases de música →
+      </span>
+    </a>
+  ) : (
+    <a
+      href={href}
+      {...atributos}
+      class="group mx-auto flex max-w-6xl flex-col items-center gap-2 px-4 py-6 text-center sm:flex-row sm:justify-center sm:gap-4 sm:px-6"
+    >
+      <span class="font-serif text-lg italic text-marfil/90">¿Quieres aprender?</span>
+      <span class="text-xs uppercase tracking-[0.24em] text-oro group-hover:text-oro-claro">
+        Conoce nuestras clases de música →
+      </span>
+    </a>
+  )
+}

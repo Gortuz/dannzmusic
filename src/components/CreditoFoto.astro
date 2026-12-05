@@ -1,0 +1,24 @@
+---
+// Crédito del fotógrafo. Si no hay nombre, no se muestra nada.
+interface Props {
+  fotografo?: string;
+  fotografoUrl?: string;
+  class?: string;
+}
+const { fotografo, fotografoUrl, class: clase } = Astro.props;
+---
+
+{
+  fotografo && (
+    <p class:list={['text-[0.65rem] tracking-wider text-marfil/60', clase]}>
+      Foto:{' '}
+      {fotografoUrl ? (
+        <a href={fotografoUrl} target="_blank" rel="noopener" class="underline decoration-oro/40 underline-offset-2 hover:text-oro">
+          {fotografo}
+        </a>
+      ) : (
+        fotografo
+      )}
+    </p>
+  )
+}

@@ -1,22 +1,25 @@
 ---
-// Logotipo en texto mientras rehacemos el logo con "LESSONS" corregido.
-// TODO: reemplazar por el SVG del logo (saxofón en línea dorada).
+// Logo de DANNZ: saxofón en línea dorada + "DANNZ", sin subtítulo.
+// Recortado del logo original (src/assets/logo/), fondo transparente.
+import { Image } from 'astro:assets';
+import saxofon from '../assets/logo/saxofon.png';
+import dannz from '../assets/logo/dannz.png';
+import logoCompleto from '../assets/logo/logo-dannz.png';
+
 interface Props {
   nombre: string;
-  subtitulo: string;
   tamano?: 'sm' | 'lg';
 }
-const { nombre, subtitulo, tamano = 'sm' } = Astro.props;
+const { nombre, tamano = 'sm' } = Astro.props;
 ---
 
-<span class="inline-flex flex-col items-center leading-none text-oro">
-  <span class:list={['titulo', tamano === 'lg' ? 'text-4xl' : 'text-xl']} style="letter-spacing: 0.3em; margin-right: -0.3em;">
-    {nombre}
-  </span>
-  <span
-    class:list={['mt-1 border-t border-oro/50 pt-1 font-sans uppercase', tamano === 'lg' ? 'text-xs' : 'text-[0.55rem]']}
-    style="letter-spacing: 0.45em; margin-right: -0.45em;"
-  >
-    {subtitulo}
-  </span>
-</span>
+{
+  tamano === 'lg' ? (
+    <Image src={logoCompleto} alt={nombre} widths={[220, 440]} sizes="220px" class="h-auto w-[220px]" />
+  ) : (
+    <span class="flex items-center gap-2">
+      <Image src={saxofon} alt="" widths={[24, 48, 72]} sizes="24px" class="h-11 w-auto" loading="eager" />
+      <Image src={dannz} alt={nombre} widths={[100, 200, 300]} sizes="100px" class="h-[1.1rem] w-auto" loading="eager" />
+    </span>
+  )
+}

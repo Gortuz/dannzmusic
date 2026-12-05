@@ -1,24 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Portada from '../components/Portada.astro';
+import Servicios from '../components/Servicios.astro';
 ---
 
 <Layout>
-  <!-- Fase 2: portada con foto o video, frase de venta y botones -->
-  <section class="flex min-h-[80dvh] flex-col items-center justify-center gap-6 px-4 text-center" data-aparecer>
-    <p class="antetitulo">Bodas y eventos</p>
-    <h1 class="titulo text-4xl sm:text-6xl">Música en vivo</h1>
-    <div class="separador" aria-hidden="true">◆</div>
-    <p class="max-w-md text-gris">TODO: frase de venta de la portada.</p>
-    <div class="flex flex-col gap-3 sm:flex-row">
-      <a href="#contacto" class="btn btn-oro">Cotizar</a>
-      <a href="#paquetes" class="btn btn-linea">Ver paquetes</a>
-    </div>
-  </section>
-
-  <section id="servicios" class="px-4 py-24 text-center" data-aparecer>
-    <h2 class="titulo text-3xl">Servicios</h2>
-    <p class="mt-4 text-gris">Fase 2</p>
-  </section>
+  <Portada />
+  <Servicios />
 
   <section id="paquetes" class="px-4 py-24 text-center" data-aparecer>
     <h2 class="titulo text-3xl">Paquetes</h2>

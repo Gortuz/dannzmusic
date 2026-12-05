@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import CreditoFoto from './CreditoFoto.astro';
+
+const entrada = await getEntry('portada', 'portada');
+if (!entrada) throw new Error('Falta src/content/portada.md');
+const p = entrada.data;
+---
+
+<section class="relative isolate flex flex-col overflow-hidden lg:min-h-[calc(100dvh-4rem)] lg:flex-row lg:items-center" aria-labelledby="portada-titulo">
+  <!-- Foto: arriba en móvil, mitad derecha en escritorio -->
+  <div class="h-[58dvh] min-h-80 max-lg:relative lg:absolute lg:inset-y-0 lg:left-[45%] lg:right-0 lg:h-auto">
+    <Image
+      src={p.foto}
+      alt={p.fotoAlt}
+      widths={[480, 800, 1200, 1600]}
+      sizes="(min-width: 1024px) 55vw, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="h-full w-full object-cover"
+      style={`object-position: ${p.fotoEncuadre}`}
+    />
+    <!-- Degradados para fundir la foto con el fondo negro -->
+    <div class="absolute inset-0 bg-linear-to-t from-noche via-noche/20 to-transparent lg:bg-linear-to-r lg:from-noche lg:via-noche/30 lg:to-transparent"></div>
+    <div class="absolute inset-x-0 bottom-0 hidden h-32 bg-linear-to-t from-noche to-transparent lg:block"></div>
+    <CreditoFoto fotografo={p.fotografo} fotografoUrl={p.fotografoUrl} class="absolute right-4 top-3 lg:bottom-3 lg:top-auto" />
+  </div>
+
+  <div class="relative z-10 mx-auto -mt-16 w-full max-w-6xl px-6 pb-20 lg:mt-0 lg:py-24">
+    <div class="entrada flex max-w-xl flex-col items-center gap-6 text-center lg:items-start lg:text-left">
+      <p class="antetitulo">{p.antetitulo}</p>
+      <h1 id="portada-titulo" class="titulo text-3xl sm:text-5xl lg:text-6xl">{p.titulo}</h1>
+      <div class="separador" aria-hidden="true">◆</div>
+      <p class="max-w-md text-base leading-relaxed text-marfil/85 sm:text-lg">{p.frase}</p>
+      <div class="mt-2 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+        <a href="#contacto" class="btn btn-oro">Cotizar</a>
+        <a href="#paquetes" class="btn btn-linea">Ver paquetes</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* La portada aparece al cargar (no espera el scroll) */
+  .entrada {
+    animation: entrada 0.9s ease both;
+  }
+  @keyframes entrada {
+    from { opacity: 0; transform: translateY(12px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .entrada { animation: none; }
+  }
+</style>

@@ -1,11 +1,9 @@
 ---
 import Logo from './Logo.astro';
-import { getSitio, enlaceWhatsApp } from '../lib/sitio';
+import AvisoClases from './AvisoClases.astro';
+import { getSitio } from '../lib/sitio';
 
 const sitio = await getSitio();
-const waClases = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeClases);
-// Mientras no exista /clases, el aviso abre WhatsApp. TODO: cambiar a "/clases" en la Fase 5.
-const enlaceClases = waClases ?? '/#contacto';
 
 const nombresRedes = { instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', youtube: 'YouTube' } as const;
 const redes = (Object.keys(nombresRedes) as (keyof typeof nombresRedes)[])
@@ -15,22 +13,12 @@ const anio = new Date().getFullYear();
 ---
 
 <footer class="border-t border-oro/15 bg-noche-2/60">
-  <!-- Aviso de clases: discreto, no compite con "Cotizar" -->
   <div class="border-b border-oro/15">
-    <a
-      href={enlaceClases}
-      class="group mx-auto flex max-w-6xl flex-col items-center gap-2 px-4 py-6 text-center sm:flex-row sm:justify-center sm:gap-4 sm:px-6"
-      {...waClases ? { target: '_blank', rel: 'noopener' } : {}}
-    >
-      <span class="font-serif text-lg italic text-marfil/90">¿Quieres aprender?</span>
-      <span class="text-xs uppercase tracking-[0.24em] text-oro group-hover:text-oro-claro">
-        Conoce nuestras clases de música →
-      </span>
-    </a>
+    <AvisoClases />
   </div>
 
   <div class="mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 py-12 text-center sm:px-6">
-    <Logo nombre={sitio.nombre} subtitulo={sitio.subtitulo} tamano="lg" />
+    <Logo nombre={sitio.nombre} tamano="lg" />
     <p class="max-w-sm text-sm text-gris">{sitio.descripcion}</p>
 
     <nav aria-label="Pie de página">
