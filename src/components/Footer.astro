@@ -12,8 +12,8 @@ const redes = (Object.keys(nombresRedes) as (keyof typeof nombresRedes)[])
 const anio = new Date().getFullYear();
 ---
 
-<footer class="border-t border-oro/15 bg-noche-2/60">
-  <div class="border-b border-oro/15">
+<footer class="border-t border-plata/15 bg-noche-2/60">
+  <div class="border-b border-plata/15">
     <AvisoClases />
   </div>
 
@@ -26,7 +26,7 @@ const anio = new Date().getFullYear();
         {
           sitio.navegacion.map((item) => (
             <li>
-              <a href={item.href} class="text-xs uppercase tracking-[0.24em] text-marfil/70 hover:text-oro">
+              <a href={item.href} class="text-xs uppercase tracking-[0.24em] text-marfil/70 hover:text-plata-claro">
                 {item.texto}
               </a>
             </li>
@@ -40,14 +40,14 @@ const anio = new Date().getFullYear();
         <ul class="flex flex-wrap justify-center gap-6">
           {redes.map((red) => (
             <li>
-              <a href={red.url} target="_blank" rel="noopener" class="text-xs uppercase tracking-[0.24em] text-oro hover:text-oro-claro">
+              <a href={red.url} target="_blank" rel="noopener" class="text-xs uppercase tracking-[0.24em] text-plata hover:text-plata-claro">
                 {red.nombre}
               </a>
             </li>
           ))}
         </ul>
       ) : (
-        <p class="text-xs text-oro/70">TODO: agregar redes sociales en src/content/sitio.json</p>
+        <p class="text-xs text-plata/70">TODO: agregar redes sociales en src/content/sitio.json</p>
       )
     }
 

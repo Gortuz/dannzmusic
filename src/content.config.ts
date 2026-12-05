@@ -31,18 +31,30 @@ const sitio = defineCollection({
 });
 
 // Portada (Inicio): un solo archivo, src/content/portada.md
+// Carrusel: cada diapositiva es una foto con "DANNZ" gigante encima.
 const portada = defineCollection({
   loader: glob({ pattern: 'portada.md', base: 'src/content' }),
   schema: ({ image }) =>
     z.object({
       antetitulo: z.string(),
       titulo: z.string(),
-      frase: z.string(),
-      foto: image(),
-      fotoAlt: z.string(),
-      // Encuadre de la foto (CSS object-position), p. ej. "50% 30%"
-      fotoEncuadre: z.string().default('center'),
-      ...credito,
+      // Segundos entre diapositivas
+      intervalo: z.number().default(7),
+      diapositivas: z
+        .array(
+          z.object({
+            foto: image(),
+            fotoAlt: z.string(),
+            // Encuadre (CSS object-position), p. ej. "50% 30%"
+            encuadre: z.string().default('center'),
+            encuadreMovil: z.string().optional(),
+            // Altura del centro de "DANNZ", en % de la pantalla
+            alturaLetras: z.number().default(45),
+            alturaLetrasMovil: z.number().optional(),
+            ...credito,
+          }),
+        )
+        .min(1),
     }),
 });
 

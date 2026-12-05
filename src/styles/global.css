@@ -2,13 +2,18 @@
 @import "@fontsource-variable/cormorant-garamond";
 @import "@fontsource-variable/jost";
 
-/* Tokens de marca. El dorado es un valor inicial: muestrear el color real del logo. */
+/* Tokens de marca.
+   Dorado: logo y lo llamativo (botón Cotizar, rombo del separador).
+   Plateado: acentos secundarios (antetítulos, botones de línea, títulos de tarjetas, enlaces). */
 @theme {
   --color-noche: #0b0b0b;
   --color-noche-2: #141312;
   --color-oro: #d9b166;
   --color-oro-claro: #ead09b;
   --color-oro-oscuro: #a8853f;
+  --color-plata: #c3c7cd;
+  --color-plata-claro: #e6e8eb;
+  --color-plata-oscuro: #8a8f96;
   --color-marfil: #f3eee4;
   --color-gris: #a39e94;
 
@@ -67,10 +72,10 @@
     font-weight: 400;
     text-transform: uppercase;
     letter-spacing: 0.32em;
-    color: var(--color-oro);
+    color: var(--color-plata);
   }
 
-  /* Línea fina dorada con rombo al centro */
+  /* Línea fina plateada con rombo dorado al centro */
   .separador {
     display: flex;
     align-items: center;
@@ -82,8 +87,8 @@
     content: "";
     height: 1px;
     width: 3rem;
-    background: currentColor;
-    opacity: 0.6;
+    background: var(--color-plata);
+    opacity: 0.5;
   }
 
   .btn {
@@ -109,10 +114,12 @@
     border-color: var(--color-oro-claro);
   }
   .btn-linea {
-    color: var(--color-oro);
+    color: var(--color-plata-claro);
+    border-color: var(--color-plata);
   }
   .btn-linea:hover {
-    background: var(--color-oro);
+    background: var(--color-plata-claro);
+    border-color: var(--color-plata-claro);
     color: var(--color-noche);
   }
 
