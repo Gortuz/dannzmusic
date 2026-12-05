@@ -1,0 +1,101 @@
+---
+// Nosotros: retrato, biografía e instrumentos; debajo, testimonios reales.
+// Contenido en src/content/nosotros.md y src/content/testimonios/
+import { Image } from 'astro:assets';
+import { getCollection, getEntry, render } from 'astro:content';
+import CreditoFoto from './CreditoFoto.astro';
+
+const entrada = await getEntry('nosotros', 'nosotros');
+if (!entrada) throw new Error('Falta src/content/nosotros.md');
+const n = entrada.data;
+const { Content: Biografia } = await render(entrada);
+
+const testimonios = (await getCollection('testimonios')).sort((a, b) => a.data.orden - b.data.orden);
+const formatoFecha = new Intl.DateTimeFormat('es-EC', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<section id="nosotros" class="border-t border-plata/10 px-6 py-24 sm:py-32" aria-labelledby="nosotros-titulo">
+  <div class="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+    <figure class="relative mx-auto w-full max-w-md" data-aparecer>
+      <!-- Marco desplazado: línea dorada fina detrás del retrato -->
+      <div class="absolute -bottom-4 -right-4 left-4 top-4 border border-oro/40" aria-hidden="true"></div>
+      <Image
+        src={n.foto}
+        alt={n.fotoAlt}
+        widths={[400, 600, 800]}
+        sizes="(min-width: 1024px) 448px, 90vw"
+        class="relative aspect-[4/5] w-full object-cover object-top"
+      />
+      <CreditoFoto fotografo={n.fotografo} fotografoUrl={n.fotografoUrl} class="absolute bottom-3 right-3" />
+    </figure>
+
+    <div class="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left" data-aparecer>
+      <p class="antetitulo">{n.antetitulo}</p>
+      <h2 id="nosotros-titulo" class="titulo text-3xl sm:text-4xl">{n.titulo}</h2>
+      <div class="separador" aria-hidden="true">◆</div>
+
+      <div class="biografia flex max-w-prose flex-col gap-4 leading-relaxed text-marfil/85">
+        <Biografia />
+      </div>
+
+      <ul class="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 lg:justify-start" aria-label="Instrumentos">
+        {
+          n.instrumentos.map((ins, i) => (
+            <li class="flex items-center gap-4">
+              {i > 0 && <span class="text-[0.5rem] text-oro" aria-hidden="true">◆</span>}
+              <span class="titulo text-sm text-plata-claro">{ins}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <!-- Testimonios -->
+  <div class="mx-auto mt-24 max-w-6xl sm:mt-32">
+    <header class="flex flex-col items-center gap-5 text-center" data-aparecer>
+      <p class="antetitulo">Testimonios</p>
+      <h3 class="titulo text-2xl sm:text-3xl">Lo que dicen las parejas</h3>
+    </header>
+
+    {
+      testimonios.length > 0 ? (
+        <ul class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {testimonios.map(async (t) => {
+            const { Content } = await render(t);
+            return (
+              <li class="flex flex-col border border-plata/20 p-8 transition-colors hover:border-oro" data-aparecer>
+                <span class="font-serif text-5xl leading-none text-oro" aria-hidden="true">“</span>
+                <blockquote class="mt-2 font-serif text-xl italic leading-snug text-marfil/90">
+                  <Content />
+                </blockquote>
+                <footer class="mt-auto flex items-center gap-4 border-t border-plata/15 pt-6" style="margin-top: 2rem;">
+                  {t.data.foto && (
+                    <Image src={t.data.foto} alt="" width={48} height={48} class="h-12 w-12 rounded-full object-cover grayscale" />
+                  )}
+                  <p class="flex flex-col">
+                    <span class="text-sm text-plata-claro">{t.data.nombre}</span>
+                    <span class="text-xs text-gris">
+                      {t.data.evento}
+                      {t.data.fecha && ` · ${formatoFecha.format(t.data.fecha)}`}
+                    </span>
+                  </p>
+                </footer>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <p class="mx-auto mt-10 max-w-md border border-dashed border-oro/40 p-6 text-center text-sm text-oro">
+          TODO: agregar testimonios reales en src/content/testimonios/ (ver LEEME.txt). Nunca inventados.
+        </p>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .biografia :global(p) {
+    margin: 0;
+  }
+</style>

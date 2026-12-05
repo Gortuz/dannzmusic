@@ -1,0 +1,151 @@
+---
+// Galería: videos cortos arriba y fotos en mosaico. Las fotos se amplían en un visor.
+// Contenido en src/content/galeria.json y src/content/videos.json
+import { Image, getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+
+const porOrden = (a: { data: { orden: number } }, b: { data: { orden: number } }) => a.data.orden - b.data.orden;
+const fotos = (await getCollection('galeria')).sort(porOrden);
+const videos = (await getCollection('videos')).sort(porOrden);
+
+// Versión grande de cada foto para el visor
+const grandes = await Promise.all(fotos.map(({ data }) => getImage({ src: data.foto, width: 1600, format: 'webp' })));
+const posters = await Promise.all(videos.map(({ data }) => getImage({ src: data.poster, width: 640, format: 'webp' })));
+---
+
+<section id="galeria" class="border-t border-plata/10 px-6 py-24 sm:py-32" aria-labelledby="galeria-titulo">
+  <div class="mx-auto max-w-6xl">
+    <header class="flex flex-col items-center gap-5 text-center" data-aparecer>
+      <p class="antetitulo">Galería</p>
+      <h2 id="galeria-titulo" class="titulo text-3xl sm:text-4xl">En vivo</h2>
+      <div class="separador" aria-hidden="true">◆</div>
+    </header>
+
+    {
+      videos.length > 0 && (
+        <ul class="-mx-6 mt-16 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0" aria-label="Videos">
+          {videos.map(({ data: v }, i) => (
+            <li class="w-[70%] shrink-0 snap-center sm:w-auto" data-aparecer>
+              <figure class="group">
+                <div class="relative aspect-[9/16] overflow-hidden border border-plata/20 bg-black transition-colors group-hover:border-oro">
+                  {v.youtube ? (
+                    <iframe
+                      src={`https://www.youtube-nocookie.com/embed/${v.youtube}`}
+                      title={v.titulo}
+                      loading="lazy"
+                      allow="encrypted-media; picture-in-picture"
+                      allowfullscreen
+                      class="h-full w-full"
+                    />
+                  ) : (
+                    <video
+                      src={v.archivo}
+                      poster={posters[i].src}
+                      controls
+                      playsinline
+                      preload="none"
+                      class="h-full w-full object-cover"
+                    />
+                  )}
+                </div>
+                <figcaption class="mt-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <span class="titulo text-base text-plata-claro transition-colors group-hover:text-oro">{v.titulo}</span>
+                  <span class="text-xs uppercase tracking-[0.2em] text-gris">{v.momento}</span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <ul class="mt-16 columns-2 gap-3 sm:gap-4 lg:columns-3" aria-label="Fotos">
+      {
+        fotos.map(({ data: f }, i) => (
+          <li class="mb-3 break-inside-avoid sm:mb-4" data-aparecer>
+            <button
+              type="button"
+              class="group relative block w-full overflow-hidden border border-plata/15 transition-colors hover:border-oro"
+              data-visor={grandes[i].src}
+              data-alt={f.alt}
+              data-credito={f.fotografo ? `Foto: ${f.fotografo}` : ''}
+              aria-label={`Ampliar: ${f.alt}`}
+            >
+              <Image
+                src={f.foto}
+                alt={f.alt}
+                widths={[320, 480, 640, 800]}
+                sizes="(min-width: 1024px) 370px, 50vw"
+                class="h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <!-- Visor de fotos -->
+  <dialog id="visor" class="visor m-auto max-h-none max-w-none bg-transparent p-0 text-marfil backdrop:bg-black/90" aria-label="Foto ampliada">
+    <div class="flex h-dvh w-screen items-center justify-center p-4 sm:p-12">
+      <figure class="flex max-h-full flex-col items-center gap-3">
+        <img id="visor-img" alt="" class="max-h-[80dvh] w-auto max-w-full object-contain" />
+        <figcaption id="visor-texto" class="text-center text-sm text-plata"></figcaption>
+      </figure>
+    </div>
+    <button type="button" data-cerrar class="absolute right-3 top-3 grid h-11 w-11 place-items-center text-plata-claro hover:text-oro" aria-label="Cerrar">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+    </button>
+    <button type="button" data-paso="-1" class="absolute left-1 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center text-plata-claro hover:text-oro sm:left-4" aria-label="Foto anterior">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M15 4l-8 8 8 8" /></svg>
+    </button>
+    <button type="button" data-paso="1" class="absolute right-1 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center text-plata-claro hover:text-oro sm:right-4" aria-label="Foto siguiente">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M9 4l8 8-8 8" /></svg>
+    </button>
+  </dialog>
+</section>
+
+<script>
+  const visor = document.querySelector<HTMLDialogElement>('#visor');
+  const img = document.querySelector<HTMLImageElement>('#visor-img');
+  const texto = document.querySelector<HTMLElement>('#visor-texto');
+  const botones = [...document.querySelectorAll<HTMLButtonElement>('[data-visor]')];
+  let actual = 0;
+
+  const mostrar = (n: number) => {
+    if (!img || !texto) return;
+    actual = (n + botones.length) % botones.length;
+    const b = botones[actual];
+    img.src = b.dataset.visor ?? '';
+    img.alt = b.dataset.alt ?? '';
+    texto.textContent = [b.dataset.alt, b.dataset.credito].filter(Boolean).join(' · ');
+  };
+
+  if (visor) {
+    botones.forEach((b, i) =>
+      b.addEventListener('click', () => {
+        mostrar(i);
+        visor.showModal();
+      }),
+    );
+    visor.querySelector('[data-cerrar]')?.addEventListener('click', () => visor.close());
+    visor.querySelectorAll<HTMLButtonElement>('[data-paso]').forEach((b) =>
+      b.addEventListener('click', () => mostrar(actual + Number(b.dataset.paso))),
+    );
+    // Cerrar al tocar fuera de la foto
+    visor.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t === visor || t.tagName === 'DIV') visor.close();
+    });
+    visor.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') mostrar(actual - 1);
+      if (e.key === 'ArrowRight') mostrar(actual + 1);
+    });
+    // Al cerrar, el foco vuelve a la foto que se abrió
+    visor.addEventListener('close', () => botones[actual]?.focus());
+  }
+
+  // Solo un video sonando a la vez
+  const vids = [...document.querySelectorAll<HTMLVideoElement>('#galeria video')];
+  vids.forEach((v) => v.addEventListener('play', () => vids.forEach((o) => o !== v && o.pause())));
+</script>

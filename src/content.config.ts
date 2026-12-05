@@ -94,4 +94,58 @@ const paquetes = defineCollection({
   }),
 });
 
-export const collections = { sitio, portada, servicios, paquetes };
+// Galería de fotos: src/content/galeria.json (ordenadas por "orden")
+const galeria = defineCollection({
+  loader: file('src/content/galeria.json'),
+  schema: ({ image }) =>
+    z.object({
+      foto: image(),
+      alt: z.string(),
+      orden: z.number().default(99),
+      ...credito,
+    }),
+});
+
+// Videos cortos: archivos en /public/videos, póster en src/assets/videos
+// Para videos de YouTube, usar "youtube" con el ID del video en lugar de "archivo".
+const videos = defineCollection({
+  loader: file('src/content/videos.json'),
+  schema: ({ image }) =>
+    z.object({
+      titulo: z.string(),
+      momento: z.string(),
+      archivo: z.string().optional(),
+      youtube: z.string().optional(),
+      poster: image(),
+      orden: z.number().default(99),
+    }),
+});
+
+// Nosotros: un solo archivo, src/content/nosotros.md (el cuerpo es la biografía)
+const nosotros = defineCollection({
+  loader: glob({ pattern: 'nosotros.md', base: 'src/content' }),
+  schema: ({ image }) =>
+    z.object({
+      antetitulo: z.string(),
+      titulo: z.string(),
+      foto: image(),
+      fotoAlt: z.string(),
+      instrumentos: z.array(z.string()),
+      ...credito,
+    }),
+});
+
+// Testimonios reales: un archivo .md por testimonio en src/content/testimonios/
+const testimonios = defineCollection({
+  loader: glob({ pattern: '*.md', base: 'src/content/testimonios' }),
+  schema: ({ image }) =>
+    z.object({
+      nombre: z.string(),
+      evento: z.string(),
+      fecha: z.coerce.date().optional(),
+      foto: image().optional(),
+      orden: z.number().default(99),
+    }),
+});
+
+export const collections = { sitio, portada, servicios, paquetes, galeria, videos, nosotros, testimonios };

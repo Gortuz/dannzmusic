@@ -1,0 +1,5 @@
+[
+  {"id": "hallelujah", "titulo": "Hallelujah", "momento": "Entrada de la novia", "archivo": "/videos/hallelujah.mp4", "poster": "../assets/videos/hallelujah.jpg", "orden": 1},
+  {"id": "dedicatoria", "titulo": "Una dedicatoria", "momento": "Cena", "archivo": "/videos/dedicatoria.mp4", "poster": "../assets/videos/dedicatoria.jpg", "orden": 2},
+  {"id": "dance-monkey", "titulo": "Dance Monkey", "momento": "Evento al aire libre", "archivo": "/videos/dance-monkey.mp4", "poster": "../assets/videos/dance-monkey.jpg", "orden": 3}
+]

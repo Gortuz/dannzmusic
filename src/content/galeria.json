@@ -1,0 +1,12 @@
+[
+  {"id": "boda-boutique", "foto": "../assets/fotos/boda-boutique.jpg", "alt": "DANNZ con su saxofón en un salón de bodas decorado en blanco", "orden": 1},
+  {"id": "tocando-evento", "foto": "../assets/fotos/tocando-evento.jpg", "alt": "DANNZ tocando el saxofón entre los invitados de un evento", "orden": 2},
+  {"id": "plaza-lagos", "foto": "../assets/fotos/plaza-lagos.jpg", "alt": "DANNZ tocando el saxofón junto a un lago al atardecer", "orden": 3},
+  {"id": "exterior-ciudad", "foto": "../assets/fotos/exterior-ciudad.jpg", "alt": "DANNZ tocando el saxofón de traje, al aire libre", "orden": 4},
+  {"id": "rtu-escenario", "foto": "../assets/fotos/rtu-escenario.jpg", "alt": "DANNZ tocando el saxofón en un escenario con flores", "orden": 5},
+  {"id": "tocando-jardin", "foto": "../assets/fotos/tocando-jardin.jpg", "alt": "DANNZ tocando el saxofón en un jardín", "orden": 6},
+  {"id": "montaje", "foto": "../assets/fotos/montaje.jpg", "alt": "Montaje con atril, parlante y saxofón listo para el evento", "orden": 7},
+  {"id": "coctel", "foto": "../assets/fotos/coctel.jpg", "alt": "DANNZ tocando el saxofón durante un cóctel", "orden": 8},
+  {"id": "rtu-entrevista", "foto": "../assets/fotos/rtu-entrevista.jpg", "alt": "DANNZ tocando el saxofón en un set de televisión", "orden": 9},
+  {"id": "saxofonista-mirador", "foto": "../assets/fotos/saxofonista-mirador.jpg", "alt": "DANNZ con su saxofón en un mirador de la ciudad", "orden": 10}
+]

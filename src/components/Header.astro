@@ -11,7 +11,7 @@ const sitio = await getSitio();
       <Logo nombre={sitio.nombre} />
     </a>
 
-    <ul class="hidden items-center gap-8 md:flex">
+    <ul class="hidden items-center gap-8 lg:flex">
       {
         sitio.navegacion.map((item) => (
           <li>
@@ -27,7 +27,7 @@ const sitio = await getSitio();
     <button
       id="menu-boton"
       type="button"
-      class="flex h-11 w-11 items-center justify-center text-oro md:hidden"
+      class="flex h-11 w-11 items-center justify-center text-oro lg:hidden"
       aria-controls="menu-movil"
       aria-expanded="false"
       aria-label="Abrir menú"
@@ -39,7 +39,7 @@ const sitio = await getSitio();
     </button>
   </nav>
 
-  <div id="menu-movil" class="hidden border-t border-plata/15 bg-noche md:hidden">
+  <div id="menu-movil" class="hidden border-t border-plata/15 bg-noche lg:hidden">
     <ul class="flex flex-col items-center gap-6 px-4 py-8">
       {
         sitio.navegacion.map((item) => (
