@@ -8,7 +8,7 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "run_worker_first": ["/videos/*"]
-  },
-  // Dominio propio (la zona está en la misma cuenta de Cloudflare)
-  "routes": [{ "pattern": "dannzmusic.com", "custom_domain": true }]
+  }
+  // El dominio dannzmusic.com se conectó desde el panel de Cloudflare (Settings → Domains & Routes),
+  // por eso no se declara aquí: si ambos lo administran, el deploy choca.
 }
