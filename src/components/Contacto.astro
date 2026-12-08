@@ -22,13 +22,13 @@ const etiqueta = 'text-xs uppercase tracking-[0.2em] text-plata';
       <h2 id="contacto-titulo" class="titulo text-3xl sm:text-4xl">Hablemos de su día</h2>
       <div class="separador" aria-hidden="true">◆</div>
       <p class="max-w-sm leading-relaxed text-marfil/80">
-        Cuéntennos la fecha y el lugar. Armamos el mensaje por ustedes y lo envían por WhatsApp.
+        Cuéntennos la fecha y el lugar. Les respondemos personalmente.
       </p>
 
       {
         waDirecto ? (
           <a href={waDirecto} target="_blank" rel="noopener" class="btn btn-linea">
-            Escribir por WhatsApp
+            Escríbenos
           </a>
         ) : (
           <p class="text-sm text-oro">TODO: agregar el número de WhatsApp en src/content/sitio.json</p>
@@ -89,7 +89,10 @@ const etiqueta = 'text-xs uppercase tracking-[0.2em] text-plata';
 
       <div class="flex flex-col items-center gap-4 sm:col-span-2 sm:flex-row sm:justify-between">
         <p class="text-xs text-gris">* Obligatorio</p>
-        <button type="submit" class="btn btn-oro w-full sm:w-auto">Enviar por WhatsApp</button>
+        <div class="flex w-full flex-col items-center gap-2 sm:w-auto sm:items-end">
+          <button type="submit" class="btn btn-oro w-full sm:w-auto">Enviar mensaje</button>
+          <p class="text-xs text-gris">Se abrirá WhatsApp con su mensaje listo.</p>
+        </div>
       </div>
       <p id="cotizar-aviso" class="text-sm text-oro sm:col-span-2" role="status" aria-live="polite"></p>
     </form>

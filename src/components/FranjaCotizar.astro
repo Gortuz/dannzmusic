@@ -10,14 +10,14 @@ const wa = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeCotizar);
   <div class="mx-auto flex max-w-5xl flex-col items-center gap-6 text-center sm:flex-row sm:justify-between sm:text-left">
     <p class="font-serif text-3xl leading-tight sm:text-4xl">
       ¿Ya tienen fecha?
-      <span class="block text-base font-sans text-noche/75 sm:mt-1">Cuéntennos y les respondemos por WhatsApp.</span>
+      <span class="block text-base font-sans text-noche/75 sm:mt-1">Cuéntennos y armamos juntos la música de su día.</span>
     </p>
     <a
       href={wa ?? '#contacto'}
       {...wa ? { target: '_blank', rel: 'noopener' } : {}}
       class="btn shrink-0 border-noche bg-noche text-oro transition-colors hover:bg-transparent hover:text-noche"
     >
-      Cotizar por WhatsApp
+      Cotiza con nosotros
     </a>
   </div>
 </section>
