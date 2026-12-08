@@ -1,0 +1,8 @@
+// Configuración del Worker de Cloudflare: sirve el sitio estático que genera `npm run build` (carpeta dist).
+{
+  "name": "dannzmusic",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

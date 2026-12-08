@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # Material original del cliente (pesado). Las versiones optimizadas van en src/assets/
 fotos videos/
+
+# Cloudflare Wrangler
+.wrangler/
