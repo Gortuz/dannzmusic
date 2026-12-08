@@ -6,7 +6,7 @@ Idioma del sitio: español (Ecuador). Sin versión en inglés en la primera vers
 
 ## Decisiones tomadas (nov 2026)
 
-- **Una sola persona:** el sitio presenta a DANNZ; en Nosotros se presenta como Danny, músico quiteño (dic 2026). Él decide con cada cliente si suma más músicos; Dúo y Trío son formatos, no un grupo fijo. No mostrar músicos acompañantes.
+- **Una sola persona:** el sitio presenta a DANNZ; en Nosotros se presenta como Danny, músico quiteño (dic 2026). Él decide con cada cliente si suma más músicos; Dúo y Trío son formatos, no un grupo fijo. No presentar músicos acompañantes como parte fija del grupo; los videos de galería pueden mostrarlos (dic 2026: Canon con piano y violín, video de violín).
 - **Edición:** solo el desarrollador edita el contenido, en archivos de `src/content/`. Sin CMS ni panel.
 - **Precios:** mostrar solo "desde $X". Todo lo de negocio (anticipo, IVA, horas extra, transporte, sonido, cancelación) se conversa por WhatsApp, no va en el sitio.
 - **Fotos:** cada foto puede tener crédito de fotógrafo opcional (`fotografo`, `fotografoUrl`). Si no tiene, no se muestra nada.
