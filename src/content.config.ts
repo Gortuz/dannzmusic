@@ -159,4 +159,18 @@ const repertorio = defineCollection({
   }),
 });
 
-export const collections = { sitio, portada, servicios, paquetes, galeria, videos, nosotros, testimonios, repertorio };
+// Bandas de foto a pantalla completa entre secciones: src/content/bandas/
+const bandas = defineCollection({
+  loader: glob({ pattern: '*.md', base: 'src/content/bandas' }),
+  schema: ({ image }) =>
+    z.object({
+      frase: z.string(),
+      firma: z.string().optional(),
+      foto: image(),
+      fotoAlt: z.string(),
+      encuadre: z.string().default('center'),
+      ...credito,
+    }),
+});
+
+export const collections = { sitio, portada, servicios, paquetes, galeria, videos, nosotros, testimonios, repertorio, bandas };

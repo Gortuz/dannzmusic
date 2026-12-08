@@ -6,7 +6,7 @@ const sitio = await getSitio();
 const paquetes = (await getCollection('paquetes')).sort((a, b) => a.data.orden - b.data.orden);
 ---
 
-<section id="paquetes" class="border-t border-plata/10 px-6 py-24 sm:py-32" aria-labelledby="paquetes-titulo">
+<section id="paquetes" class="border-t border-plata/10 px-6 py-20 sm:py-24" aria-labelledby="paquetes-titulo">
   <div class="mx-auto max-w-6xl">
     <header class="flex flex-col items-center gap-5 text-center" data-aparecer>
       <p class="antetitulo">Paquetes</p>
@@ -14,10 +14,10 @@ const paquetes = (await getCollection('paquetes')).sort((a, b) => a.data.orden -
       <div class="separador" aria-hidden="true">◆</div>
     </header>
 
-    <ul class="mt-16 grid gap-6 lg:grid-cols-3">
+    <ul class="-mx-6 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0" aria-label="Paquetes">
       {
         paquetes.map(({ data: p }) => (
-          <li class="paquete group flex flex-col border border-plata/25 p-8 transition-colors duration-300 hover:border-oro sm:p-10" data-aparecer>
+          <li class="paquete group flex w-[85%] shrink-0 snap-center flex-col border border-plata/25 p-8 sm:w-[60%] lg:w-auto transition-colors duration-300 hover:border-oro sm:p-10" data-aparecer>
             <h3 class="titulo text-xl text-plata-claro transition-colors group-hover:text-oro">{p.nombre}</h3>
             <p class="mt-6 flex items-baseline gap-2">
               <span class="text-xs uppercase tracking-[0.24em] text-plata">Desde</span>

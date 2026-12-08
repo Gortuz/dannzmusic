@@ -1,6 +1,6 @@
 ---
-// Repertorio por grupos. En escritorio se ven todos abiertos; en celular, plegados para no alargar la página.
-// Contenido en src/content/repertorio/
+// Repertorio en pestañas: se ve un grupo a la vez, con las canciones en columnas.
+// Sin JavaScript se muestran todos los grupos. Contenido en src/content/repertorio/
 import { getCollection } from 'astro:content';
 import { getSitio, enlaceWhatsApp } from '../lib/sitio';
 
@@ -8,10 +8,11 @@ const grupos = (await getCollection('repertorio')).sort((a, b) => a.data.orden -
 const total = grupos.reduce((n, g) => n + g.data.canciones.length, 0);
 const sitio = await getSitio();
 const waCancion = enlaceWhatsApp(sitio.whatsapp, 'Hola DANNZ, quiero saber si pueden tocar esta canción: ');
+const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 ---
 
-<section id="repertorio" class="border-t border-plata/10 px-6 py-24 sm:py-32" aria-labelledby="repertorio-titulo">
-  <div class="mx-auto max-w-6xl">
+<section id="repertorio" class="border-t border-plata/10 px-6 py-20 sm:py-24" aria-labelledby="repertorio-titulo">
+  <div class="mx-auto max-w-5xl">
     <header class="flex flex-col items-center gap-5 text-center" data-aparecer>
       <p class="antetitulo">Repertorio</p>
       <h2 id="repertorio-titulo" class="titulo text-3xl sm:text-4xl">La música de su día</h2>
@@ -21,31 +22,50 @@ const waCancion = enlaceWhatsApp(sitio.whatsapp, 'Hola DANNZ, quiero saber si pu
       </p>
     </header>
 
-    <div class="mt-16 grid gap-x-10 border-t border-plata/15 lg:grid-cols-4 lg:border-t-0">
+    <div class="mt-12" data-aparecer data-pestanas>
+      <div
+        role="tablist"
+        aria-label="Grupos del repertorio"
+        class="pestanas -mx-6 flex snap-x gap-1 overflow-x-auto border-b border-plata/15 px-6 sm:mx-0 sm:justify-center sm:px-0"
+        hidden
+      >
+        {
+          grupos.map(({ data: g }, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${g.orden}`}
+              aria-controls={`panel-${g.orden}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+              class="pestana shrink-0 snap-start whitespace-nowrap px-4 py-4 text-xs uppercase tracking-[0.2em] text-plata transition-colors hover:text-oro"
+            >
+              <span class="mr-2 font-serif text-base normal-case tracking-normal text-oro">{romanos[i]}</span>
+              {g.titulo}
+            </button>
+          ))
+        }
+      </div>
+
       {
         grupos.map(({ data: g }, i) => (
-          <details class="grupo group border-b border-plata/15 lg:border-b-0 lg:border-t lg:pt-8" data-aparecer>
-            <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-6 lg:cursor-default lg:py-0">
-              <span class="flex flex-col gap-2">
-                <span class="font-serif text-4xl font-light leading-none text-oro" aria-hidden="true">{['I', 'II', 'III', 'IV', 'V', 'VI'][i]}</span>
-                <span class="titulo mt-3 text-lg text-plata-claro">{g.titulo}</span>
-                <span class="text-sm text-gris">{g.descripcion}</span>
-              </span>
-              <span class="flecha text-plata transition-transform lg:hidden" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M6 9l6 6 6-6" /></svg>
-              </span>
-            </summary>
-            <ul class="flex flex-col gap-2.5 pb-8 lg:mt-6 lg:pb-0">
+          <div role="tabpanel" id={`panel-${g.orden}`} aria-labelledby={`tab-${g.orden}`} class="panel pt-10">
+            <p class="sin-js titulo mb-4 text-lg text-plata-claro">
+              <span class="mr-2 font-serif text-oro">{romanos[i]}</span>
+              {g.titulo}
+            </p>
+            <p class="mb-8 text-center text-sm text-gris">{g.descripcion}</p>
+            <ul class="columns-2 gap-8 sm:columns-3">
               {g.canciones.map((c) => (
-                <li class="font-serif text-lg italic leading-snug text-marfil/85">{c}</li>
+                <li class="mb-3 break-inside-avoid font-serif text-lg italic leading-snug text-marfil/85">{c}</li>
               ))}
             </ul>
-          </details>
+          </div>
         ))
       }
     </div>
 
-    <p class="mt-14 text-center text-sm text-gris" data-aparecer>
+    <p class="mt-12 text-center text-sm text-gris" data-aparecer>
       ¿Su canción no está en la lista?
       {
         waCancion ? (
@@ -61,27 +81,56 @@ const waCancion = enlaceWhatsApp(sitio.whatsapp, 'Hola DANNZ, quiero saber si pu
 </section>
 
 <style>
-  .grupo summary::-webkit-details-marker {
+  .pestanas {
+    scrollbar-width: none;
+  }
+  .pestana {
+    border-bottom: 1px solid transparent;
+    margin-bottom: -1px;
+  }
+  .pestana[aria-selected='true'] {
+    color: var(--color-marfil);
+    border-bottom-color: var(--color-oro);
+  }
+  /* Con pestañas activas, el título de cada panel sobra */
+  [data-pestanas].activo .sin-js {
     display: none;
-  }
-  .grupo[open] .flecha {
-    transform: rotate(180deg);
-  }
-  .grupo summary:hover .titulo {
-    color: var(--color-oro);
   }
 </style>
 
 <script>
-  // En escritorio todos los grupos quedan abiertos y no se pueden plegar.
-  const escritorio = matchMedia('(min-width: 1024px)');
-  const grupos = document.querySelectorAll<HTMLDetailsElement>('#repertorio details');
-  const ajustar = () => grupos.forEach((d) => (d.open = escritorio.matches));
-  ajustar();
-  escritorio.addEventListener('change', ajustar);
-  grupos.forEach((d) =>
-    d.querySelector('summary')?.addEventListener('click', (e) => {
-      if (escritorio.matches) e.preventDefault();
-    }),
-  );
+  document.querySelectorAll<HTMLElement>('[data-pestanas]').forEach((caja) => {
+    const lista = caja.querySelector<HTMLElement>('[role="tablist"]');
+    const tabs = [...caja.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const paneles = [...caja.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    if (!lista || tabs.length === 0) return;
+
+    const elegir = (n: number, foco = false) => {
+      tabs.forEach((t, i) => {
+        const activa = i === n;
+        t.setAttribute('aria-selected', String(activa));
+        t.tabIndex = activa ? 0 : -1;
+        paneles[i].hidden = !activa;
+      });
+      if (foco) tabs[n].focus({ preventScroll: true });
+      // Solo desplaza la fila de pestañas (en celular), nunca la página
+      const t = tabs[n];
+      if (t.offsetLeft < lista.scrollLeft || t.offsetLeft + t.offsetWidth > lista.scrollLeft + lista.clientWidth) {
+        lista.scrollTo({ left: t.offsetLeft - 24, behavior: 'smooth' });
+      }
+    };
+
+    lista.hidden = false;
+    caja.classList.add('activo');
+    elegir(0);
+
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => elegir(i));
+      // Flechas izquierda/derecha para moverse entre pestañas
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') elegir((i + 1) % tabs.length, true);
+        if (e.key === 'ArrowLeft') elegir((i - 1 + tabs.length) % tabs.length, true);
+      });
+    });
+  });
 </script>

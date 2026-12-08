@@ -1,0 +1,33 @@
+---
+// Pausa a pantalla completa: foto en blanco y negro cálido con una frase.
+// Cada banda vive en src/content/bandas/<id>.md
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import CreditoFoto from './CreditoFoto.astro';
+
+interface Props {
+  id: string;
+}
+const entrada = await getEntry('bandas', Astro.props.id);
+if (!entrada) throw new Error(`Falta src/content/bandas/${Astro.props.id}.md`);
+const b = entrada.data;
+---
+
+<section class="relative isolate flex min-h-[60svh] items-center justify-center overflow-hidden px-6 py-24 sm:min-h-[70svh]" aria-label={b.frase}>
+  <Image
+    src={b.foto}
+    alt={b.fotoAlt}
+    widths={[480, 800, 1200, 1600]}
+    sizes="100vw"
+    class="absolute inset-0 -z-20 h-full w-full object-cover"
+    style={`object-position: ${b.encuadre}`}
+  />
+  <!-- Funde la foto con el negro de las secciones de arriba y abajo -->
+  <div class="absolute inset-0 -z-10 bg-linear-to-b from-noche via-noche/40 to-noche" aria-hidden="true"></div>
+
+  <blockquote class="max-w-3xl text-center" data-aparecer>
+    <p class="font-serif text-3xl italic leading-tight text-luz sm:text-5xl">“{b.frase}”</p>
+    {b.firma && <footer class="mt-6 text-xs uppercase tracking-[0.32em] text-oro">{b.firma}</footer>}
+  </blockquote>
+  <CreditoFoto fotografo={b.fotografo} fotografoUrl={b.fotografoUrl} class="absolute bottom-3 right-4" />
+</section>

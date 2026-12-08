@@ -14,7 +14,7 @@ const testimonios = (await getCollection('testimonios')).sort((a, b) => a.data.o
 const formatoFecha = new Intl.DateTimeFormat('es-EC', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
-<section id="nosotros" class="border-t border-plata/10 px-6 py-24 sm:py-32" aria-labelledby="nosotros-titulo">
+<section id="nosotros" class="border-t border-plata/10 px-6 py-20 sm:py-24" aria-labelledby="nosotros-titulo">
   <div class="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
     <figure class="relative mx-auto w-full max-w-md" data-aparecer>
       <!-- Marco desplazado: línea dorada fina detrás del retrato -->
@@ -52,7 +52,8 @@ const formatoFecha = new Intl.DateTimeFormat('es-EC', { month: 'long', year: 'nu
   </div>
 
   <!-- Testimonios -->
-  <div class="mx-auto mt-24 max-w-6xl sm:mt-32">
+  {(testimonios.length > 0 || import.meta.env.DEV) && (
+  <div class="mx-auto mt-20 max-w-6xl sm:mt-24">
     <header class="flex flex-col items-center gap-5 text-center" data-aparecer>
       <p class="antetitulo">Testimonios</p>
       <h3 class="titulo text-2xl sm:text-3xl">Lo que dicen las parejas</h3>
@@ -87,11 +88,12 @@ const formatoFecha = new Intl.DateTimeFormat('es-EC', { month: 'long', year: 'nu
         </ul>
       ) : (
         <p class="mx-auto mt-10 max-w-md border border-dashed border-oro/40 p-6 text-center text-sm text-oro">
-          TODO: agregar testimonios reales en src/content/testimonios/ (ver LEEME.txt). Nunca inventados.
+          TODO (solo visible en desarrollo): agregar testimonios reales en src/content/testimonios/ (ver LEEME.txt). Nunca inventados.
         </p>
       )
     }
   </div>
+  )}
 </section>
 
 <style>

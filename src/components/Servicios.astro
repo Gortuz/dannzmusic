@@ -7,7 +7,7 @@ import CreditoFoto from './CreditoFoto.astro';
 const servicios = (await getCollection('servicios')).sort((a, b) => a.data.orden - b.data.orden);
 ---
 
-<section id="servicios" class="px-6 py-24 sm:py-32" aria-labelledby="servicios-titulo">
+<section id="servicios" class="px-6 py-20 sm:py-24" aria-labelledby="servicios-titulo">
   <div class="mx-auto max-w-6xl">
     <header class="flex flex-col items-center gap-5 text-center" data-aparecer>
       <p class="antetitulo">Servicios</p>
@@ -15,12 +15,12 @@ const servicios = (await getCollection('servicios')).sort((a, b) => a.data.orden
       <div class="separador" aria-hidden="true">◆</div>
     </header>
 
-    <ul class="mt-16 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+    <ul class="-mx-6 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-12 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4" aria-label="Servicios">
       {
         servicios.map(({ data: s }) => (
-          <li class="flex flex-col" data-aparecer>
+          <li class="flex w-[78%] shrink-0 snap-center flex-col sm:w-auto" data-aparecer>
             {s.foto && (
-              <figure class="relative mb-6 aspect-[4/3] sm:aspect-[4/5] overflow-hidden border border-plata/20">
+              <figure class="relative mb-6 aspect-[4/5] overflow-hidden border border-plata/20">
                 <Image
                   src={s.foto}
                   alt={s.fotoAlt}
@@ -39,7 +39,7 @@ const servicios = (await getCollection('servicios')).sort((a, b) => a.data.orden
       }
     </ul>
 
-    <div class="mt-20" data-aparecer>
+    <div class="mt-14" data-aparecer>
       <AvisoClases variante="tarjeta" />
     </div>
   </div>

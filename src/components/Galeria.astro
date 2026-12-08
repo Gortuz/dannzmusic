@@ -7,13 +7,15 @@ import { getCollection } from 'astro:content';
 const porOrden = (a: { data: { orden: number } }, b: { data: { orden: number } }) => a.data.orden - b.data.orden;
 const fotos = (await getCollection('galeria')).sort(porOrden);
 const videos = (await getCollection('videos')).sort(porOrden);
+// Fotos que se ven en la página; el resto se recorre en el visor con "Ver todas"
+const VISIBLES = 6;
 
 // Versión grande de cada foto para el visor
 const grandes = await Promise.all(fotos.map(({ data }) => getImage({ src: data.foto, width: 1600, format: 'webp' })));
 const posters = await Promise.all(videos.map(({ data }) => getImage({ src: data.poster, width: 640, format: 'webp' })));
 ---
 
-<section id="galeria" class="border-t border-plata/10 px-6 py-24 sm:py-32" aria-labelledby="galeria-titulo">
+<section id="galeria" class="border-t border-plata/10 px-6 py-20 sm:py-24" aria-labelledby="galeria-titulo">
   <div class="mx-auto max-w-6xl">
     <header class="flex flex-col items-center gap-5 text-center" data-aparecer>
       <p class="antetitulo">Galería</p>
@@ -23,7 +25,7 @@ const posters = await Promise.all(videos.map(({ data }) => getImage({ src: data.
 
     {
       videos.length > 0 && (
-        <ul class="-mx-6 mt-16 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0" aria-label="Videos">
+        <ul class="-mx-6 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 sm:mx-auto sm:grid sm:max-w-3xl sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0" aria-label="Videos">
           {videos.map(({ data: v }, i) => (
             <li class="w-[70%] shrink-0 snap-center sm:w-auto" data-aparecer>
               <figure class="group">
@@ -48,7 +50,7 @@ const posters = await Promise.all(videos.map(({ data }) => getImage({ src: data.
                     />
                   )}
                 </div>
-                <figcaption class="mt-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                <figcaption class="mt-4 flex flex-col gap-1">
                   <span class="titulo text-base text-plata-claro transition-colors group-hover:text-oro">{v.titulo}</span>
                   <span class="text-xs uppercase tracking-[0.2em] text-gris">{v.momento}</span>
                 </figcaption>
@@ -59,13 +61,13 @@ const posters = await Promise.all(videos.map(({ data }) => getImage({ src: data.
       )
     }
 
-    <ul class="mt-16 columns-2 gap-3 sm:gap-4 lg:columns-3" aria-label="Fotos">
+    <ul class="mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3" aria-label="Fotos">
       {
         fotos.map(({ data: f }, i) => (
-          <li class="mb-3 break-inside-avoid sm:mb-4" data-aparecer>
+          <li class:list={[i >= VISIBLES && 'hidden']} data-aparecer={i < VISIBLES ? '' : undefined}>
             <button
               type="button"
-              class="group relative block w-full overflow-hidden border border-plata/15 transition-colors hover:border-oro"
+              class="group relative block aspect-[4/5] w-full overflow-hidden lg:aspect-square border border-plata/15 transition-colors hover:border-oro"
               data-visor={grandes[i].src}
               data-alt={f.alt}
               data-credito={f.fotografo ? `Foto: ${f.fotografo}` : ''}
@@ -75,14 +77,24 @@ const posters = await Promise.all(videos.map(({ data }) => getImage({ src: data.
                 src={f.foto}
                 alt={f.alt}
                 widths={[320, 480, 640, 800]}
-                sizes="(min-width: 1024px) 370px, 50vw"
-                class="h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]"
+                sizes="(min-width: 1024px) 330px, 50vw"
+                class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               />
             </button>
           </li>
         ))
       }
     </ul>
+
+    {
+      fotos.length > VISIBLES && (
+        <p class="mt-10 text-center" data-aparecer>
+          <button type="button" class="btn btn-linea" data-ver-todas>
+            Ver todas las fotos ({fotos.length})
+          </button>
+        </p>
+      )
+    }
   </div>
 
   <!-- Visor de fotos -->
@@ -129,6 +141,12 @@ const posters = await Promise.all(videos.map(({ data }) => getImage({ src: data.
       }),
     );
     visor.querySelector('[data-cerrar]')?.addEventListener('click', () => visor.close());
+    // "Ver todas" abre el visor en la primera foto que no está a la vista
+    document.querySelector('[data-ver-todas]')?.addEventListener('click', () => {
+      const primeraOculta = botones.findIndex((b) => b.closest('li')?.classList.contains('hidden'));
+      mostrar(primeraOculta >= 0 ? primeraOculta : 0);
+      visor.showModal();
+    });
     visor.querySelectorAll<HTMLButtonElement>('[data-paso]').forEach((b) =>
       b.addEventListener('click', () => mostrar(actual + Number(b.dataset.paso))),
     );
@@ -142,7 +160,12 @@ const posters = await Promise.all(videos.map(({ data }) => getImage({ src: data.
       if (e.key === 'ArrowRight') mostrar(actual + 1);
     });
     // Al cerrar, el foco vuelve a la foto que se abrió
-    visor.addEventListener('close', () => botones[actual]?.focus());
+    visor.addEventListener('close', () => {
+      const b = botones[actual];
+      // Si la foto no está a la vista, el foco vuelve al botón "Ver todas"
+      if (b?.closest('li')?.classList.contains('hidden')) document.querySelector<HTMLElement>('[data-ver-todas]')?.focus();
+      else b?.focus();
+    });
   }
 
   // Solo un video sonando a la vez
