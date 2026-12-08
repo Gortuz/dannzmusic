@@ -45,7 +45,10 @@ const varias = p.diapositivas.length > 1;
   }
 
   <!-- "DANNZ" fijo: invierte la foto que esté debajo, también durante el fundido -->
-  <div class="gigante" aria-hidden="true">{sitio.nombre}</div>
+  <svg class="gigante" viewBox="0 0 1000 200" aria-hidden="true" focusable="false">
+    <!-- textLength fija el ancho exacto: la palabra nunca se sale de la pantalla, en ningún navegador -->
+    <text x="500" y="196" text-anchor="middle" textLength="1000" lengthAdjust="spacing">{sitio.nombre}</text>
+  </svg>
 
   <div class="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-5 bg-linear-to-b from-transparent via-noche/80 to-noche px-6 pb-14 pt-36 text-center sm:pb-20">
     <div class="entrada flex flex-col items-center gap-5">
@@ -94,36 +97,38 @@ const varias = p.diapositivas.length > 1;
   }
 
   /* "DANNZ" gigante y fijo: invierte la foto donde la cruza.
-     Su tamaño depende del ancho Y del alto de la pantalla, y su altura se limita
-     al espacio libre sobre el texto de abajo (--zona), para que nunca lo tape
-     en laptops o pantallas bajas. */
+     Es un SVG de proporción 5:1 con ancho exacto (--w). Su ancho depende del ancho Y del alto
+     de la pantalla, y su altura se limita al espacio libre sobre el texto de abajo (--zona),
+     así nunca se corta ni tapa el título, en celulares, laptops o pantallas grandes. */
   .gigante {
     --zona: 22rem; /* alto del bloque de texto y botones de abajo */
-    --fs: min(25vw, calc((100svh - 4rem - var(--zona) - 2rem) * 1.15));
+    --w: min(90vw, calc((100svh - 4rem - var(--zona) - 4rem) * 5));
     position: absolute;
     z-index: 5;
-    inset-inline: 0;
-    top: clamp(calc(var(--fs) * 0.42 + 1rem), var(--y-m), calc(100% - var(--zona) - var(--fs) * 0.42));
-    transform: translateY(-50%);
-    text-align: center;
-    font-family: var(--font-serif);
-    font-weight: 600;
-    font-size: var(--fs);
-    line-height: 0.8;
-    letter-spacing: -0.02em;
-    color: var(--color-luz);
+    left: 50%;
+    width: var(--w);
+    height: calc(var(--w) / 5);
+    top: clamp(calc(var(--w) / 10 + 1rem), var(--y-m), calc(100% - var(--zona) - var(--w) / 10 - 1.5rem));
+    transform: translate(-50%, -50%);
+    overflow: visible;
     mix-blend-mode: difference;
     pointer-events: none;
     user-select: none;
+  }
+  .gigante text {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 294px; /* "DANNZ" mide ~3,4 em: 294 px llenan los 1000 del viewBox */
+    fill: var(--color-luz);
   }
   @media (min-width: 768px) {
     .foto {
       object-position: var(--pos);
     }
     .gigante {
-      --zona: 19rem;
-      --fs: max(110px, min(31vw, 520px, calc((100svh - 4rem - var(--zona) - 2rem) * 1.15)));
-      top: clamp(calc(var(--fs) * 0.42 + 1rem), var(--y), calc(100% - var(--zona) - var(--fs) * 0.42));
+      --zona: 20rem;
+      --w: max(360px, min(96vw, 1700px, calc((100svh - 4rem - var(--zona) - 4rem) * 5)));
+      top: clamp(calc(var(--w) / 10 + 1rem), var(--y), calc(100% - var(--zona) - var(--w) / 10 - 1.5rem));
     }
   }
   @media (max-width: 767px) {
