@@ -93,17 +93,22 @@ const varias = p.diapositivas.length > 1;
     transform: scale(1);
   }
 
-  /* "DANNZ" gigante y fijo: invierte la foto donde la cruza */
+  /* "DANNZ" gigante y fijo: invierte la foto donde la cruza.
+     Su tamaño depende del ancho Y del alto de la pantalla, y su altura se limita
+     al espacio libre sobre el texto de abajo (--zona), para que nunca lo tape
+     en laptops o pantallas bajas. */
   .gigante {
+    --zona: 22rem; /* alto del bloque de texto y botones de abajo */
+    --fs: min(25vw, calc((100svh - 4rem - var(--zona) - 2rem) * 1.15));
     position: absolute;
     z-index: 5;
     inset-inline: 0;
-    top: var(--y-m);
+    top: clamp(calc(var(--fs) * 0.42 + 1rem), var(--y-m), calc(100% - var(--zona) - var(--fs) * 0.42));
     transform: translateY(-50%);
     text-align: center;
     font-family: var(--font-serif);
     font-weight: 600;
-    font-size: 25vw;
+    font-size: var(--fs);
     line-height: 0.8;
     letter-spacing: -0.02em;
     color: var(--color-luz);
@@ -116,8 +121,9 @@ const varias = p.diapositivas.length > 1;
       object-position: var(--pos);
     }
     .gigante {
-      top: var(--y);
-      font-size: clamp(120px, 31vw, 520px);
+      --zona: 19rem;
+      --fs: max(110px, min(31vw, 520px, calc((100svh - 4rem - var(--zona) - 2rem) * 1.15)));
+      top: clamp(calc(var(--fs) * 0.42 + 1rem), var(--y), calc(100% - var(--zona) - var(--fs) * 0.42));
     }
   }
   @media (max-width: 767px) {
