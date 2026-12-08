@@ -50,7 +50,7 @@ Una página principal con anclas más una página aparte para clases.
 | `/#paquetes` | Paquetes | Solista, Dúo, Trío con precios y botón de cotizar. Descarga de brochure (PDF) |
 | `/#repertorio` | Repertorio | Estilos y canciones por momento de la boda |
 | `/#galeria` | Galería | Fotos y videos de presentaciones |
-| `/#nosotros` | Nosotros | Biografía, músicos y testimonios |
+| `/#nosotros` | Nosotros | Biografía e instrumentos (testimonios pospuestos, dic 2026) |
 | `/#contacto` | Contacto | WhatsApp, redes, formulario de cotización |
 | `/clases` | Clases | Página aparte: instrumentos, modalidad, precios, cómo reservar |
 

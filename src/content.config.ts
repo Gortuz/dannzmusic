@@ -135,19 +135,6 @@ const nosotros = defineCollection({
     }),
 });
 
-// Testimonios reales: un archivo .md por testimonio en src/content/testimonios/
-const testimonios = defineCollection({
-  loader: glob({ pattern: '*.md', base: 'src/content/testimonios' }),
-  schema: ({ image }) =>
-    z.object({
-      nombre: z.string(),
-      evento: z.string(),
-      fecha: z.coerce.date().optional(),
-      foto: image().optional(),
-      orden: z.number().default(99),
-    }),
-});
-
 // Repertorio: un archivo .md por grupo en src/content/repertorio/
 const repertorio = defineCollection({
   loader: glob({ pattern: '*.md', base: 'src/content/repertorio' }),
@@ -173,4 +160,4 @@ const bandas = defineCollection({
     }),
 });
 
-export const collections = { sitio, portada, servicios, paquetes, galeria, videos, nosotros, testimonios, repertorio, bandas };
+export const collections = { sitio, portada, servicios, paquetes, galeria, videos, nosotros, repertorio, bandas };

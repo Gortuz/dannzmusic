@@ -1,8 +1,8 @@
 ---
-// Nosotros: retrato, biografía e instrumentos; debajo, testimonios reales.
-// Contenido en src/content/nosotros.md y src/content/testimonios/
+// Nosotros: retrato, biografía e instrumentos.
+// Contenido en src/content/nosotros.md
 import { Image } from 'astro:assets';
-import { getCollection, getEntry, render } from 'astro:content';
+import { getEntry, render } from 'astro:content';
 import CreditoFoto from './CreditoFoto.astro';
 
 const entrada = await getEntry('nosotros', 'nosotros');
@@ -10,8 +10,6 @@ if (!entrada) throw new Error('Falta src/content/nosotros.md');
 const n = entrada.data;
 const { Content: Biografia } = await render(entrada);
 
-const testimonios = (await getCollection('testimonios')).sort((a, b) => a.data.orden - b.data.orden);
-const formatoFecha = new Intl.DateTimeFormat('es-EC', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <section id="nosotros" class="border-t border-plata/10 px-6 py-20 sm:py-24" aria-labelledby="nosotros-titulo">
@@ -50,50 +48,6 @@ const formatoFecha = new Intl.DateTimeFormat('es-EC', { month: 'long', year: 'nu
       </ul>
     </div>
   </div>
-
-  <!-- Testimonios -->
-  {(testimonios.length > 0 || import.meta.env.DEV) && (
-  <div class="mx-auto mt-20 max-w-6xl sm:mt-24">
-    <header class="flex flex-col items-center gap-5 text-center" data-aparecer>
-      <p class="antetitulo">Testimonios</p>
-      <h3 class="titulo text-2xl sm:text-3xl">Lo que dicen las parejas</h3>
-    </header>
-
-    {
-      testimonios.length > 0 ? (
-        <ul class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {testimonios.map(async (t) => {
-            const { Content } = await render(t);
-            return (
-              <li class="flex flex-col border border-plata/20 p-8 transition-colors hover:border-oro" data-aparecer>
-                <span class="font-serif text-5xl leading-none text-oro" aria-hidden="true">“</span>
-                <blockquote class="mt-2 font-serif text-xl italic leading-snug text-marfil/90">
-                  <Content />
-                </blockquote>
-                <footer class="mt-auto flex items-center gap-4 border-t border-plata/15 pt-6" style="margin-top: 2rem;">
-                  {t.data.foto && (
-                    <Image src={t.data.foto} alt="" width={48} height={48} class="h-12 w-12 rounded-full object-cover grayscale" />
-                  )}
-                  <p class="flex flex-col">
-                    <span class="text-sm text-plata-claro">{t.data.nombre}</span>
-                    <span class="text-xs text-gris">
-                      {t.data.evento}
-                      {t.data.fecha && ` · ${formatoFecha.format(t.data.fecha)}`}
-                    </span>
-                  </p>
-                </footer>
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <p class="mx-auto mt-10 max-w-md border border-dashed border-oro/40 p-6 text-center text-sm text-oro">
-          TODO (solo visible en desarrollo): agregar testimonios reales en src/content/testimonios/ (ver LEEME.txt). Nunca inventados.
-        </p>
-      )
-    }
-  </div>
-  )}
 </section>
 
 <style>
