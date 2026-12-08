@@ -130,7 +130,9 @@ const posters = await Promise.all(videos.map(({ data }) => getImage({ src: data.
     const b = botones[actual];
     img.src = b.dataset.visor ?? '';
     img.alt = b.dataset.alt ?? '';
-    texto.textContent = [b.dataset.alt, b.dataset.credito].filter(Boolean).join(' · ');
+    // Sin descripción visible (queda como texto alternativo); solo el crédito, si la foto lo tiene
+    texto.textContent = b.dataset.credito ?? '';
+    texto.hidden = !texto.textContent;
   };
 
   if (visor) {
