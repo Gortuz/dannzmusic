@@ -1,5 +1,5 @@
 ---
-antetitulo: Bodas y eventos · Ecuador
+antetitulo: Bodas y eventos · Quito, Ecuador
 titulo: Música en vivo para tu boda
 intervalo: 7
 alturaLetras: 36

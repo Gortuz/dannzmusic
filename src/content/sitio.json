@@ -2,7 +2,8 @@
   "general": {
     "nombre": "DANNZ",
     "subtitulo": "Music",
-    "descripcion": "Música en vivo para bodas y eventos en Ecuador: saxofón, violín, canto y piano.",
+    "tituloSeo": "DANNZ | Saxofonista y música en vivo para bodas en Quito",
+    "descripcion": "Saxofonista y músico para bodas en Quito, Ecuador. Saxofón, violín, canto y piano en vivo para ceremonias, cócteles, recepciones y eventos. Cotiza tu fecha.",
     "ciudad": "Quito",
     "whatsapp": "593995789571",
     "mensajeCotizar": "Hola DANNZ, quiero cotizar música para mi evento.",
@@ -48,6 +49,7 @@
       "Otro"
     ],
     "notaPrecios": "Precios referenciales. Pueden variar según transporte, amplificación, horas adicionales e impuestos.",
-    "brochure": ""
+    "brochure": "",
+    "telefono": "+593995789571"
   }
 }

@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { getCollection } from 'astro:content';
 import { getSitio } from '../lib/sitio';
 
 interface Props {
@@ -12,8 +13,50 @@ interface Props {
 const sitio = await getSitio();
 const marca = `${sitio.nombre} ${sitio.subtitulo}`;
 const { titulo, descripcion = sitio.descripcion } = Astro.props;
-const tituloCompleto = titulo ? `${titulo} | ${marca}` : `${marca} | Música para bodas y eventos`;
+const tituloCompleto = titulo ? `${titulo} | ${marca}` : sitio.tituloSeo;
 const canonica = new URL(Astro.url.pathname, Astro.site);
+const imagenSocial = new URL('/og.jpg', Astro.site);
+const raiz = new URL('/', Astro.site).href;
+
+// Datos estructurados (schema.org) para Google: quién es DANNZ, dónde trabaja, redes y paquetes.
+const paquetes = (await getCollection('paquetes')).sort((a, b) => a.data.orden - b.data.orden);
+const redes = Object.values(sitio.redes).filter(Boolean);
+const datosEstructurados = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${raiz}#sitio`,
+      url: raiz,
+      name: marca,
+      inLanguage: 'es-EC',
+      publisher: { '@id': `${raiz}#dannz` },
+    },
+    {
+      '@type': 'MusicGroup',
+      '@id': `${raiz}#dannz`,
+      name: sitio.nombre,
+      alternateName: marca,
+      url: raiz,
+      description: sitio.descripcion,
+      image: imagenSocial.href,
+      logo: new URL('/icono-512.png', Astro.site).href,
+      genre: ['Música para bodas', 'Boleros', 'Baladas', 'Pop', 'Música clásica'],
+      ...(sitio.telefono && { telephone: sitio.telefono }),
+      ...(sitio.ciudad && {
+        location: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: sitio.ciudad, addressCountry: 'EC' } },
+        areaServed: [{ '@type': 'City', name: sitio.ciudad }, { '@type': 'Country', name: 'Ecuador' }],
+      }),
+      ...(redes.length && { sameAs: redes }),
+      makesOffer: paquetes.map(({ data: p }) => ({
+        '@type': 'Offer',
+        name: p.nombre,
+        description: p.descripcion,
+        priceSpecification: { '@type': 'PriceSpecification', minPrice: p.precioDesde, priceCurrency: 'USD' },
+      })),
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -34,6 +77,16 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={tituloCompleto} />
     <meta property="og:description" content={descripcion} />
     <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={imagenSocial} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${sitio.nombre}: música en vivo para bodas en ${sitio.ciudad || 'Ecuador'}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={tituloCompleto} />
+    <meta name="twitter:description" content={descripcion} />
+    <meta name="twitter:image" content={imagenSocial} />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(datosEstructurados)} />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body class="min-h-dvh">

@@ -14,7 +14,12 @@ const sitio = defineCollection({
   schema: z.object({
     nombre: z.string(),
     subtitulo: z.string(),
+    // Título de la pestaña y de Google para la página de inicio (~60 caracteres)
+    tituloSeo: z.string(),
+    // Descripción para Google y al compartir el enlace (~155 caracteres)
     descripcion: z.string(),
+    // Teléfono en formato internacional, para los datos estructurados
+    telefono: z.string().default(''),
     ciudad: z.string().default(''),
     // Solo dígitos, con código de país. Ej: 593999999999
     whatsapp: z.string().default(''),
