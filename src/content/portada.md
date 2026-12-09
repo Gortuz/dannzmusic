@@ -1,6 +1,14 @@
 ---
-antetitulo: Bodas y eventos · Quito, Ecuador
-titulo: Música en vivo para tu boda
+antetitulo: DANNZ Music
+titulo: Música en vivo para momentos extraordinarios
+descripcion: Saxofón, piano, voz, violín y ensambles musicales para bodas, eventos corporativos, institucionales y celebraciones sociales.
+ubicacion: Quito · Ecuador · Eventos a nivel nacional
+botonPrincipal:
+  texto: Cotizar mi evento
+  href: '#contacto'
+botonSecundario:
+  texto: Ver presentaciones
+  href: '#galeria'
 intervalo: 7
 alturaLetras: 36
 alturaLetrasMovil: 30

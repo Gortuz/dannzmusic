@@ -6,7 +6,7 @@ Idioma del sitio: español (Ecuador). Sin versión en inglés en la primera vers
 
 ## Decisiones tomadas (nov 2026)
 
-- **Una sola persona:** el sitio presenta a DANNZ; en Nosotros se presenta como Danny, músico quiteño (dic 2026). Él decide con cada cliente si suma más músicos; Dúo y Trío son formatos, no un grupo fijo. No presentar músicos acompañantes como parte fija del grupo; los videos de galería pueden mostrarlos (dic 2026: Canon con piano y violín, video de violín).
+- **Una sola persona:** el sitio presenta a DANNZ; en Nosotros se presenta como Danny, músico profesional formado en el Conservatorio Nacional de Música, con más de 20 años de trayectoria (texto del cliente, dic 2026). Él decide con cada cliente si suma más músicos; Dúo y Trío son formatos, no un grupo fijo. No presentar músicos acompañantes como parte fija del grupo; los videos de galería pueden mostrarlos (dic 2026: Canon con piano y violín, video de violín).
 - **Edición:** solo el desarrollador edita el contenido, en archivos de `src/content/`. Sin CMS ni panel.
 - **Precios:** mostrar solo "desde $X". Todo lo de negocio (anticipo, IVA, horas extra, transporte, sonido, cancelación) se conversa por WhatsApp, no va en el sitio.
 - **Fotos:** cada foto puede tener crédito de fotógrafo opcional (`fotografo`, `fotografoUrl`). Si no tiene, no se muestra nada.
@@ -45,7 +45,7 @@ Una página principal con anclas más una página aparte para clases.
 
 | Ruta | Sección | Contenido |
 |---|---|---|
-| `/` | Inicio | Portada con video o foto, frase de venta, botones "Cotizar" y "Ver paquetes" |
+| `/` | Inicio | Portada con foto, "DANNZ Music", frase de venta, descripción, ubicación, botones "Cotizar mi evento" y "Ver presentaciones" (galería) |
 | `/#servicios` | Servicios | Ceremonia, cóctel, recepción/baile, otros eventos. Aviso de clases con enlace a `/clases` |
 | `/#paquetes` | Paquetes | Solista, Dúo, Trío con precios y botón de cotizar. Descarga de brochure (PDF) |
 | `/#repertorio` | Repertorio | Estilos y canciones por momento de la boda |
@@ -54,7 +54,7 @@ Una página principal con anclas más una página aparte para clases.
 | `/#contacto` | Contacto | WhatsApp, redes, formulario de cotización |
 | `/clases` | Clases | Página aparte: instrumentos, modalidad, precios, cómo reservar |
 
-Aviso de clases: banda o tarjeta dorada visible en Servicios y en el pie de página, con el texto "¿Quieres aprender? Conoce nuestras clases de música" y enlace a `/clases`. No debe competir con el botón principal de cotizar.
+Aviso de clases: una sola tarjeta, en Servicios (dic 2026: el cliente pidió mostrarlo una sola vez; se quitó del pie de página), con el texto "¿Quieres aprender? Conoce nuestras clases de música" y enlace a `/clases`. No debe competir con el botón principal de cotizar.
 
 ## Paquetes (precios referenciales, confirmar los definitivos)
 

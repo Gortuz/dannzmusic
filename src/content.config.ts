@@ -49,6 +49,11 @@ const portada = defineCollection({
     z.object({
       antetitulo: z.string(),
       titulo: z.string(),
+      descripcion: z.string().optional(),
+      // Línea pequeña bajo la descripción, p. ej. "Quito · Ecuador"
+      ubicacion: z.string().optional(),
+      botonPrincipal: z.object({ texto: z.string(), href: z.string() }),
+      botonSecundario: z.object({ texto: z.string(), href: z.string() }).optional(),
       // Segundos entre diapositivas
       intervalo: z.number().default(7),
       // "DANNZ" queda fijo mientras cambian las fotos.

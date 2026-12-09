@@ -1,6 +1,5 @@
 ---
 import Logo from './Logo.astro';
-import AvisoClases from './AvisoClases.astro';
 import { getSitio } from '../lib/sitio';
 
 const sitio = await getSitio();
@@ -13,10 +12,6 @@ const anio = new Date().getFullYear();
 ---
 
 <footer class="border-t border-plata/15 bg-noche-2/60">
-  <div class="border-b border-plata/15">
-    <AvisoClases />
-  </div>
-
   <div class="mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 py-12 text-center sm:px-6">
     <Logo nombre={sitio.nombre} tamano="lg" />
     <p class="max-w-sm text-sm text-gris">{sitio.descripcion}</p>
