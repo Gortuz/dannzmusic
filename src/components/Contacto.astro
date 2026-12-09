@@ -77,7 +77,7 @@ const etiqueta = 'text-xs uppercase tracking-[0.2em] text-plata';
       <label class="flex flex-col gap-1">
         <span class={etiqueta}>Paquete</span>
         <select name="paquete" class={`${campo} cursor-pointer`}>
-          <option value="">Aún no lo sé</option>
+          <option value="Personalizado">Personalizado</option>
           {paquetes.map(({ data: p }) => <option value={p.nombre}>{p.nombre} (desde ${p.precioDesde})</option>)}
         </select>
       </label>
@@ -111,7 +111,7 @@ const etiqueta = 'text-xs uppercase tracking-[0.2em] text-plata';
     // "Cotizar este paquete" deja el paquete elegido en el formulario
     document.querySelectorAll<HTMLAnchorElement>('[data-paquete]').forEach((enlace) =>
       enlace.addEventListener('click', () => {
-        (form.elements.namedItem('paquete') as HTMLSelectElement).value = enlace.dataset.paquete ?? '';
+        (form.elements.namedItem('paquete') as HTMLSelectElement).value = enlace.dataset.paquete ?? 'Personalizado';
       }),
     );
 
